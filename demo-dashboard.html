@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Company — Financial Health Dashboard 2026 (Demo)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#0f1117;--bg2:#161b27;--bg3:#1e2535;--bg4:#252d40;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --teal:#0fb8b8;--tDim:rgba(15,184,184,0.14);
+  --coral:#ff6b6b;--cDim:rgba(255,107,107,0.16);
+  --green:#2ECC8F;--gDim:rgba(46,204,143,0.14);
+  --amber:#f5a623;--aDim:rgba(245,166,35,0.14);
+  --cyan:rgba(103,232,249,0.75);
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px;}
+.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 36px;display:flex;align-items:center;justify-content:space-between;height:62px;position:sticky;top:0;z-index:200;}
+.logo{font-size:24px;font-weight:700;letter-spacing:1.5px;}
+.lb,.lo{color:var(--teal);}.ld{color:var(--coral);}.lt{color:var(--text);}
+.header-sub{font-size:13px;font-weight:500;color:var(--text3);}
+.refresh-btn{font-family:var(--font);font-size:11px;font-weight:600;color:var(--teal);background:var(--tDim);border:1px solid rgba(15,184,184,.4);border-radius:20px;padding:5px 14px;cursor:pointer;transition:all .2s;}
+.refresh-btn:hover{background:rgba(15,184,184,.25);}.refresh-btn.loading{opacity:.5;pointer-events:none;}
+.hdate{font-size:11px;color:var(--text3);background:var(--bg3);padding:5px 13px;border-radius:20px;border:1px solid var(--border);}
+.tabs{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 36px;display:flex;gap:4px;position:sticky;top:62px;z-index:100;}
+.tab{padding:14px 20px;font-size:13px;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;user-select:none;}
+.tab:hover{color:var(--teal);}.tab.active{color:var(--teal);border-bottom-color:var(--teal);}
+.page{display:none;padding:28px 36px 48px;max-width:1440px;margin:0 auto;overflow:hidden;}
+.page.active{display:block;animation:fi .25s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.loading-overlay{position:fixed;inset:0;background:rgba(15,17,23,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;gap:20px;}
+.loading-overlay.hidden{display:none;}
+.spinner{width:44px;height:44px;border:3px solid var(--bg3);border-top-color:var(--teal);border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;font-weight:600;color:var(--text2);}
+.error-bar{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.4);border-radius:10px;padding:14px 20px;font-size:12px;color:var(--coral);margin:16px 36px;display:none;line-height:1.7;}
+.slabel{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:22px;}
+.slabel span{color:var(--teal);}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;}
+.card.accent{border-color:rgba(15,184,184,.28);}
+.cw{position:relative;height:268px;}.cw.tall{height:320px;}.cw.short{height:210px;}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:16px;flex-wrap:wrap;}
+.ctitle{font-size:13px;font-weight:700;color:var(--text);}
+.csub{font-size:11px;color:var(--text3);margin-top:3px;}
+.scr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.sc{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;text-align:center;min-width:110px;}
+.sc.g{border-color:rgba(46,204,143,.5);background:var(--gDim);}
+.sc.r{border-color:rgba(255,107,107,.5);background:var(--cDim);}
+.sc.t{border-color:rgba(15,184,184,.5);background:var(--tDim);}
+.sc.a{border-color:rgba(245,166,35,.5);background:var(--aDim);}
+.slb{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.sv{font-size:20px;font-weight:700;font-family:var(--mono);}
+.sv.g{color:var(--green);}.sv.r{color:var(--coral);}.sv.t{color:var(--teal);}.sv.a{color:var(--amber);}.sv.w{color:var(--text);}
+.ts{font-family:var(--font);font-size:12px;font-weight:600;color:var(--teal);background:var(--bg3);border:1.5px solid rgba(15,184,184,.5);border-radius:8px;padding:6px 26px 6px 11px;appearance:none;cursor:pointer;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%230fb8b8' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;}
+.tl{font-size:11px;color:var(--text3);font-weight:600;}
+.yc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.yyy{font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--text3);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.yyy span{color:var(--teal);}
+.ycg{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ycl{font-size:10px;color:var(--text3);font-weight:600;margin-bottom:3px;}
+.ycv{font-size:17px;font-weight:700;font-family:var(--mono);}
+.ycs{font-size:10px;color:var(--text3);margin-top:1px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px;}
+.mb{margin-bottom:20px;}
+.vt{width:100%;border-collapse:collapse;font-size:12px;}
+.vt th{background:var(--bg3);color:var(--text3);padding:9px 13px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.vt th:first-child{text-align:left;}
+.vt td{padding:8px 13px;border-bottom:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;text-align:right;}
+.vt td:first-child{font-family:var(--font);color:var(--text2);text-align:left;}
+.vt tr:hover td{background:rgba(255,255,255,.02);}
+.vt .pos{color:var(--green);}.vt .neg{color:var(--coral);}
+.vt tfoot td{font-weight:700;color:var(--teal);background:var(--bg3);border-top:1px solid var(--border2);}
+/* HERO */
+.hero-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+.hero-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;position:relative;overflow:hidden;}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.hc-teal::before{background:var(--teal);}.hc-red::before{background:var(--coral);}.hc-amber::before{background:var(--amber);}.hc-green::before{background:var(--green);}
+.hero-label{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;}
+.hero-val{font-size:34px;font-weight:700;font-family:var(--mono);letter-spacing:-1px;line-height:1;}
+.hero-val.teal{color:var(--teal);}.hero-val.red{color:var(--coral);}.hero-val.amber{color:var(--amber);}.hero-val.green{color:var(--green);}
+.hero-sub{font-size:11px;color:var(--text3);margin-top:8px;}
+.hero-badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;margin-top:8px;}
+.hb-red{background:var(--cDim);color:var(--coral);}.hb-amber{background:var(--aDim);color:var(--amber);}.hb-green{background:var(--gDim);color:var(--green);}.hb-teal{background:var(--tDim);color:var(--teal);}
+.alert-bar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:10px;margin-bottom:20px;font-size:12px;font-weight:600;}
+.alert-bar.critical{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.4);color:var(--coral);}
+.alert-bar.good{background:rgba(46,204,143,.1);border:1px solid rgba(46,204,143,.4);color:var(--green);}
+.section-divider{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);margin:24px 0 14px;display:flex;align-items:center;gap:10px;}
+.section-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+/* CASH METRICS GRID */
+.cash-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px;}
+.cash-grid-2{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px;}
+.cm{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+.cm.t{border-color:rgba(15,184,184,.4);background:rgba(15,184,184,.06);}
+.cm.r{border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.06);}
+.cm.g{border-color:rgba(46,204,143,.4);background:rgba(46,204,143,.06);}
+.cm.a{border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.06);}
+.cml{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.cmv{font-size:22px;font-weight:700;font-family:var(--mono);line-height:1;}
+.cmv.t{color:var(--teal);}.cmv.r{color:var(--coral);}.cmv.g{color:var(--green);}.cmv.a{color:var(--amber);}.cmv.w{color:var(--text);}
+.cms{font-size:10px;color:var(--text3);margin-top:5px;}
+/* PIPELINE */
+.ps-row{display:flex;gap:12px;margin-bottom:20px;}
+.ps{flex:1;background:var(--bg2);border-radius:var(--radius);padding:14px 18px;border:1px solid var(--border);}
+.ps.h{border-color:rgba(255,107,107,.4);background:var(--cDim);}
+.ps.m{border-color:rgba(245,166,35,.4);background:var(--aDim);}
+.ps.l{border-color:rgba(15,184,184,.4);background:var(--tDim);}
+.psl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.psv{font-size:20px;font-weight:700;font-family:var(--mono);}
+.ps.h .psv{color:var(--coral);}.ps.m .psv{color:var(--amber);}.ps.l .psv{color:var(--teal);}
+.pl{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;}
+.ptc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.pt{width:100%;border-collapse:collapse;font-size:12px;}
+.pt th{background:var(--bg3);color:var(--text3);padding:9px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.pt th:last-child{text-align:right;}
+.pt td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text);}
+.pt td:last-child{text-align:right;font-family:var(--mono);}
+.pt tr:hover td{background:rgba(255,255,255,.02);}
+.pt .tr td{font-weight:700;color:var(--teal);background:var(--bg3);border-top:1px solid var(--border2);}
+.rn{color:var(--text3);font-size:11px;}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
+.bh{background:var(--cDim);color:var(--coral);}.bm{background:var(--aDim);color:var(--amber);}.bl{background:var(--tDim);color:var(--teal);}
+.dc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;}
+.dw{flex:1;display:flex;align-items:center;justify-content:center;min-height:240px;}
+/* Q1 */
+.q1-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.q1-month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+.q1-month{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;}
+.q1-month.jan{border-top:3px solid var(--coral);}
+.q1-month.feb{border-top:3px solid var(--amber);}
+.q1-month.mar{border-top:3px solid var(--teal);}
+.q1-month-title{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:14px;}
+.q1-stat{margin-bottom:10px;}
+.q1-stat-label{font-size:10px;color:var(--text3);font-weight:600;margin-bottom:2px;}
+.q1-stat-val{font-size:18px;font-weight:700;font-family:var(--mono);}
+/* COLLECTIONS */
+.dso-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
+.out-table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;}
+.out-table-wrap table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
+.out-table-wrap th{background:var(--bg3);color:var(--text3);padding:9px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.out-table-wrap th:nth-child(1),.out-table-wrap td:nth-child(1){width:38px;}
+.out-table-wrap th:nth-child(4),.out-table-wrap td:nth-child(4){width:160px;text-align:right;font-family:var(--mono);}
+.out-table-wrap th:nth-child(5),.out-table-wrap td:nth-child(5){width:140px;text-align:right;}
+.out-table-wrap td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.out-table-wrap tr:hover td{background:rgba(255,255,255,.02);}
+.out-table-wrap tfoot td{font-weight:700;color:var(--teal);background:var(--bg3);border-top:1px solid var(--border2);}
+.out-table-wrap tfoot td:nth-child(3){text-align:right;font-family:var(--mono);}
+.out-table-wrap tfoot td:nth-child(4){text-align:right;}
+  .sub-tab{
+    background:var(--bg3);border:1px solid var(--border);color:var(--text2);
+    padding:7px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;
+    font-family:var(--font);transition:all .2s;letter-spacing:.3px;
+  }
+  .sub-tab:hover{border-color:var(--teal);color:var(--teal);}
+  .sub-tab.active{background:var(--teal);border-color:var(--teal);color:#0a0f1a;font-weight:700;}
+
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Loading live data...</div>
+  <div style="font-size:12px;color:#64748b;">Fetching from Google Sheets</div>
+</div>
+
+<div class="header">
+  <div style="display:flex;align-items:center;gap:20px;">
+    <div class="logo" style="font-size:20px;letter-spacing:1.2px;"><span class="lb">YOUR</span><span class="ld">.</span><span class="lo">COMPANY</span></div>
+    <span class="header-sub">Financial Health Dashboard — 2026 <span style="color:var(--amber);font-weight:600;margin-left:6px;">· DEMO</span></span>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="refresh-btn" id="refreshBtn" onclick="loadAllData()">⟳ Refresh</button>
+    <span class="hdate" id="hDate">Loading...</span>
+  </div>
+</div>
+
+<div class="error-bar" id="errorBar"></div>
+
+<div class="tabs">
+  <div class="tab active" onclick="goTab('cash',this)">💰 Cash Flow</div>
+  <div class="tab" onclick="goTab('dso',this)">📬 Collections</div>
+  <div class="tab" onclick="goTab('pipe',this)">🔮 Pipeline</div>
+  <div class="tab" onclick="goTab('revpnl',this)">📊 Revenue & Profitability</div>
+</div>
+
+<!-- ══════════ FINANCIALS 2026 ══════════ -->
+<div class="page" id="page-revpnl">
+  <!-- Sub-tab switcher -->
+  <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
+    <button class="sub-tab active" id="st_fin26" onclick="switchSubTab('fin26',this)">📊 2026 Financials</button>
+    <button class="sub-tab" id="st_q1"    onclick="switchSubTab('q1',this)">🏁 Q1 Results</button>
+    <button class="sub-tab" id="st_q2"    onclick="switchSubTab('q2',this)">🏁 Q2 Results</button>
+    <button class="sub-tab" id="st_fin25" onclick="switchSubTab('fin25',this)">📋 2025 Financials</button>
+  </div>
+  <!-- 2026 Financials sub-view -->
+  <div id="sv-fin26" class="sub-view active">
+
+  <div class="slabel"><span>2026 Financials</span> — Revenue & Profitability</div>
+  <div class="card mb">
+    <div class="yyy" style="margin-bottom:16px">2026 — <span>YTD Actuals vs Full Year Target</span></div>
+    <div class="ycg" id="yc2026"></div>
+  </div>
+  <div class="card accent mb">
+    <div class="ch">
+      <div><div class="ctitle">Revenue, Expenses & Operating Profit — 2026 Actual (YTD)</div><div class="csub">Confirmed actuals only</div></div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div class="scr">
+          <div class="sc" id="sc_pA_wrap"><div class="slb" id="sc_pA_label">Op Profit YTD</div><div class="sv" id="sc_pA">—</div></div>
+          <div class="sc t"><div class="slb" id="sc_mA_label">Op Margin YTD</div><div class="sv t" id="sc_mA">—</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="tl">View</span>
+          <select class="ts" id="profitTog" onchange="updateProfitScorecard()">
+            <option value="ytd">YTD</option>
+            <option value="q1">Q1 2026</option>
+            <option value="q2">Q2 2026</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="cw"><canvas id="c2026a"></canvas></div>
+  </div>
+  <div class="card accent mb">
+    <div class="ch">
+      <div>
+        <div class="ctitle">Sales — Actual vs Forecast · Full Year 2026</div>
+        <div class="csub">Variance on completed months only</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div class="scr">
+          <div class="sc t"><div class="slb">Full Year Sales (F)</div><div class="sv t" id="sc_sales_fy">—</div></div>
+          <div class="sc" id="sc_op_fy_wrap"><div class="slb">Full Year Op Profit (F)</div><div class="sv" id="sc_op_fy">—</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="tl">Forecast</span>
+          <select class="ts" id="salesFcstTog" onchange="updateSalesChart()">
+            <option value="pipe">Incl Pipeline</option>
+            <option value="nopipe">No Pipeline</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="cw"><canvas id="salesVs"></canvas></div>
+  </div>
+  <div class="card accent mb">
+    <div class="ch">
+      <div><div class="ctitle">Revenue, Expenses & Operating Profit — 2026 Full Year Forecast</div></div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div class="scr">
+          <div class="sc g"><div class="slb">Op Profit (F)</div><div class="sv g" id="pF">—</div></div>
+          <div class="sc"><div class="slb">Margin (F)</div><div class="sv w" id="mF">—</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="tl">Forecast view</span>
+          <select class="ts" id="ftog" onchange="updateF()">
+            <option value="pipe">Including Pipeline</option>
+            <option value="nopipe">Without Pipeline</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="cw"><canvas id="c2026f"></canvas></div>
+  </div>
+  <div class="card mb">
+    <div class="ch"><div><div class="ctitle">Monthly Revenue Variance</div><div class="csub">Completed months · Future months forecast only</div></div></div>
+    <table class="vt" id="vt"></table>
+  </div>
+</div>
+
+<!-- ══════════ FINANCIALS 2025 ══════════ -->
+  </div>
+  <!-- Q1 Results sub-view -->
+  <div id="sv-q1" class="sub-view" style="display:none;font-size:inherit;">
+
+  <div class="slabel"><span>Q1 Results</span> — January · February · March 2026</div>
+  <style>.q1-hero{font-size:100% !important;} .hero-card{min-height:auto;}</style>
+  <div class="q1-hero">
+    <div class="hero-card hc-teal">
+      <div class="hero-label">Q1 Revenue</div>
+      <div class="hero-val teal" id="q1_rev">—</div>
+      <div class="hero-sub" id="q1_rev_sub">vs target</div>
+      <div class="hero-badge" id="q1_rev_badge"></div>
+    </div>
+    <div class="hero-card hc-green">
+      <div class="hero-label">Q1 Operating Profit</div>
+      <div class="hero-val green" id="q1_profit">—</div>
+      <div class="hero-sub" id="q1_margin_sub">Operating margin</div>
+      <div class="hero-badge hb-teal" id="q1_margin_badge"></div>
+    </div>
+    <div class="hero-card hc-amber">
+      <div class="hero-label">Q1 Total Expenses</div>
+      <div class="hero-val amber" id="q1_exp">—</div>
+      <div class="hero-sub">Jan–Mar confirmed</div>
+    </div>
+    <div class="hero-card hc-teal">
+      <div class="hero-label">Revenue vs Q1 Target</div>
+      <div class="hero-val" id="q1_var" style="font-size:28px;">—</div>
+      <div class="hero-sub" id="q1_var_sub">Variance</div>
+      <div class="hero-badge" id="q1_var_badge"></div>
+    </div>
+  </div>
+  <div class="q1-month-grid" id="q1_months"></div>
+  <div class="card accent mb">
+    <div class="ch"><div><div class="ctitle">Q1 Revenue vs Expenses vs Operating Profit</div><div class="csub">Month by month · Jan–Mar 2026</div></div></div>
+    <div class="cw"><canvas id="q1chart"></canvas></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Revenue by Type — Q1 2026</div></div></div>
+      <div class="cw short"><canvas id="q1bytype"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Q1 vs Full Year Target Progress</div></div></div>
+      <div class="cw short"><canvas id="q1pace"></canvas></div>
+    </div>
+  </div>
+</div>
+  <!-- Q2 Results sub-view -->
+  <div id="sv-q2" class="sub-view" style="display:none;font-size:inherit;">
+  <div class="slabel"><span>Q2 Results</span> — April · May · June 2026</div>
+  <style>.q1-month.apr{border-top:3px solid var(--green);}.q1-month.may{border-top:3px solid var(--teal);}.q1-month.jun{border-top:3px solid var(--amber);}</style>
+  <div class="q1-hero">
+    <div class="hero-card hc-teal">
+      <div class="hero-label">Q2 Revenue</div>
+      <div class="hero-val teal" id="q2_rev">—</div>
+      <div class="hero-sub" id="q2_rev_sub">vs target</div>
+      <div class="hero-badge" id="q2_rev_badge"></div>
+    </div>
+    <div class="hero-card hc-green">
+      <div class="hero-label">Q2 Operating Profit</div>
+      <div class="hero-val green" id="q2_profit">—</div>
+      <div class="hero-sub" id="q2_margin_sub">Operating margin</div>
+      <div class="hero-badge hb-teal" id="q2_margin_badge"></div>
+    </div>
+    <div class="hero-card hc-amber">
+      <div class="hero-label">Q2 Total Expenses</div>
+      <div class="hero-val amber" id="q2_exp">—</div>
+      <div class="hero-sub">Apr–Jun confirmed</div>
+    </div>
+    <div class="hero-card hc-teal">
+      <div class="hero-label">Revenue vs Q2 Target</div>
+      <div class="hero-val" id="q2_var" style="font-size:28px;">—</div>
+      <div class="hero-sub" id="q2_var_sub">Variance</div>
+      <div class="hero-badge" id="q2_var_badge"></div>
+    </div>
+  </div>
+  <div class="q1-month-grid" id="q2_months"></div>
+  <div class="card accent mb">
+    <div class="ch"><div><div class="ctitle">Q2 Revenue vs Expenses vs Operating Profit</div><div class="csub">Month by month · Apr–Jun 2026</div></div></div>
+    <div class="cw"><canvas id="q2chart"></canvas></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Revenue by Type — Q2 2026</div></div></div>
+      <div class="cw short"><canvas id="q2bytype"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Q2 vs Full Year Target Progress</div></div></div>
+      <div class="cw short"><canvas id="q2pace"></canvas></div>
+    </div>
+  </div>
+</div>
+  <!-- 2025 Financials sub-view -->
+  <div id="sv-fin25" class="sub-view" style="display:none;">
+    <div class="slabel"><span>2025 Financials</span> — Full Year Actuals</div>
+    <div class="card mb">
+      <div class="yyy" style="margin-bottom:16px">2025 — <span>Full Year Summary</span></div>
+      <div class="ycg" id="yc2025"></div>
+    </div>
+    <div class="card accent mb">
+      <div class="ch">
+        <div><div class="ctitle">Revenue, Expenses & Operating Profit — 2025 Full Year</div></div>
+        <div class="scr">
+          <div class="sc" id="sc_p25_wrap"><div class="slb">Op Profit (A)</div><div class="sv" id="sc_p25">—</div></div>
+          <div class="sc"><div class="slb">Margin</div><div class="sv w" id="sc_m25">—</div></div>
+        </div>
+      </div>
+      <div class="cw"><canvas id="c2025"></canvas></div>
+    </div>
+    <div class="card mb">
+      <div class="ch"><div><div class="ctitle">Monthly Revenue vs Forecast — 2025</div></div></div>
+      <table class="vt" id="vt25"></table>
+    </div>
+</div>
+
+<!-- ══════════ CASH FLOW ══════════ -->
+<div class="page active" id="page-cash">
+  <div class="slabel"><span>Cash Flow</span> — Position & Forecast · 2026</div>
+  <div class="alert-bar critical" id="cashAlert" style="display:none">
+    <span style="font-size:18px">🚨</span><span id="cashAlertText"></span>
+  </div>
+  <!-- ── Total Cash Position — hero card ── -->
+  <div class="cm-hero" style="background:rgba(15,184,184,.06);border:1px solid rgba(15,184,184,.25);border-radius:10px;padding:14px 20px;margin-bottom:14px;display:flex;align-items:center;gap:0;">
+    <!-- Total -->
+    <div style="flex:0 0 auto;padding-right:24px;border-right:1px solid rgba(255,255,255,.07);">
+      <div style="font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--text3);text-transform:uppercase;margin-bottom:2px;">Total Cash</div>
+      <div id="cm_total_cash" style="font-size:28px;font-weight:700;font-family:var(--mono);color:var(--teal);line-height:1.1;">—</div>
+      <div class="cms ref-date" style="font-size:10px;color:var(--text3);margin-top:2px;">—</div>
+    </div>
+    <!-- Breakdown -->
+    <div style="display:flex;flex:1;padding-left:20px;gap:0;">
+      <div style="flex:1;padding:0 16px;border-right:1px solid rgba(255,255,255,.07);">
+        <div style="font-size:10px;color:var(--text3);letter-spacing:.05em;margin-bottom:2px;">Banks</div>
+        <div id="cm_banks" style="font-size:16px;font-weight:600;font-family:var(--mono);color:var(--text);">—</div>
+        <div class="cms ref-date" style="font-size:10px;color:var(--text3);margin-top:1px;">—</div>
+      </div>
+      <div style="flex:1;padding:0 16px;border-right:1px solid rgba(255,255,255,.07);">
+        <div style="font-size:10px;color:var(--text3);letter-spacing:.05em;margin-bottom:2px;">Safe</div>
+        <div id="cm_safe" style="font-size:16px;font-weight:600;font-family:var(--mono);color:var(--text);">—</div>
+        <div class="cms ref-date" style="font-size:10px;color:var(--text3);margin-top:1px;">—</div>
+      </div>
+      <div style="flex:1;padding:0 16px;">
+        <div style="font-size:10px;color:var(--text3);letter-spacing:.05em;margin-bottom:2px;">Projects</div>
+        <div id="cm_projects" style="font-size:16px;font-weight:600;font-family:var(--mono);color:var(--text);">—</div>
+        <div class="cms ref-date" style="font-size:10px;color:var(--text3);margin-top:1px;">—</div>
+      </div>
+    </div>
+  </div>
+  <!-- ── Secondary metrics row ── -->
+  <div class="cash-grid">
+    <div class="cm a" id="cm_inv_wrap"><div class="cml">Invoices Outstanding</div><div class="cmv a" id="cm_invoices" style="color:var(--amber)">—</div><div class="cms">From Invoice Tracker · live</div></div>
+    <div class="cm" id="cm_runway_wrap" style="border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.06)">
+      <div class="cml" style="display:flex;align-items:center;justify-content:space-between;">
+        <span>Runway</span>
+        <select class="ts" id="rwyTog" onchange="updateRunwayCard()" style="font-size:9px;padding:2px 18px 2px 6px;height:auto;">
+          <option value="excl" selected>Excl. loans &amp; tax</option>
+          <option value="incl">Incl. loans &amp; tax</option>
+        </select>
+      </div>
+      <div class="cmv" id="cm_runway" style="font-size:22px;font-weight:700;font-family:var(--mono);">—</div>
+      <div class="cms" id="cm_runway_sub">months · avg next 3 mo</div>
+    </div>
+  </div>
+  <div class="cash-grid-2">
+    <div class="cm g"><div class="cml">Cash In YTD</div><div class="cmv g" id="cm_ytd_in">—</div><div class="cms">Jan–today actual</div></div>
+    <div class="cm r"><div class="cml">Cash Out YTD</div><div class="cmv r" id="cm_ytd_out">—</div><div class="cms">Jan–today actual</div></div>
+    <div class="cm t"><div class="cml">Net Cash YTD</div><div class="cmv t" id="cm_net_ytd">—</div><div class="cms">In + Out combined</div></div>
+    <div class="cm r"><div class="cml">Loans Due</div><div class="cmv r" id="cm_loans">—</div><div class="cms">Outstanding balance</div></div>
+    <div class="cm r"><div class="cml">Taxes Due</div><div class="cmv r" id="cm_taxes">—</div><div class="cms">Outstanding balance</div></div>
+  </div>
+  <div class="card accent mb">
+    <div class="ch">
+      <div><div class="ctitle">Cash In vs Out — Actual Performance</div><div class="csub">Confirmed months · Balance as line on right axis</div></div>
+      <div class="scr">
+        <div class="sc g"><div class="slb">YTD Cash In</div><div class="sv g" id="sc_ytd_in">—</div></div>
+        <div class="sc r"><div class="slb">YTD Cash Out</div><div class="sv r" id="sc_ytd_out">—</div></div>
+        <div class="sc" id="sc_net_cf_wrap"><div class="slb">Net CF YTD</div><div class="sv" id="sc_net_cf">—</div></div>
+      </div>
+    </div>
+    <div class="cw tall"><canvas id="cInOut"></canvas></div>
+  </div>
+  <div class="card mb" style="border-color:rgba(15,184,184,.28);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+      <div style="font-size:13px;font-weight:700;color:var(--text);">📐 Cash Flow Forecast — Scenario Builder</div>
+
+    </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px;">
+
+      <!-- Pipeline -->
+      <div>
+        <div class="tl" style="margin-bottom:4px;">Pipeline</div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:6px;" id="scen_pipe_amt">—</div>
+        <select class="ts" id="scen_pipe" onchange="buildScenChart()">
+          <option value="0">0% — None</option>
+          <option value="0.25">25% — Conservative</option>
+          <option value="0.5">50% — Base case</option>
+          <option value="0.75">75% — Optimistic</option>
+          <option value="1" selected>100% — Full potential</option>
+        </select>
+      </div>
+
+      <!-- Loans -->
+      <div>
+        <div class="tl" style="margin-bottom:4px;">Loan repayment</div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:6px;" id="scen_loan_amt">—</div>
+        <select class="ts" id="scen_obligations" onchange="buildScenChart()">
+          <option value="0">0% — No tax repayment</option>
+          <option value="0.25">25% of liability</option>
+          <option value="0.5">50% of liability</option>
+          <option value="0.75">75% of liability</option>
+          <option value="1" selected>100% — Full liability</option>
+        </select>
+      </div>
+
+      <!-- Taxes -->
+      <div>
+        <div class="tl" style="margin-bottom:4px;" id="taxTogLabel">Tax</div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:6px;" id="scen_tax_amt">—</div>
+        <select class="ts" id="scen_tax" onchange="buildScenChart()">
+          <option value="0">0% — No repayment</option>
+          <option value="0.25">25%</option>
+          <option value="0.5">50%</option>
+          <option value="0.75">75%</option>
+          <option value="1" selected>100% — Full repayment</option>
+        </select>
+      </div>
+
+      <!-- Payroll reduction -->
+      <div>
+        <div class="tl" style="margin-bottom:4px;">Payroll reduction</div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:6px;" id="scen_payroll_amt">—</div>
+        <select class="ts" id="scen_payroll" onchange="buildScenChart()">
+          <option value="0" selected>0% — No reduction</option>
+          <option value="0.25">25% reduction</option>
+          <option value="0.5">50% reduction</option>
+          <option value="0.75">75% reduction</option>
+          <option value="1">100% reduction</option>
+        </select>
+      </div>
+
+      <!-- Scorecards + Set Default -->
+      <div class="scr">
+          <div class="sc r"><div class="slb">Goes negative</div><div class="sv r" id="scen_neg">—</div></div>
+          <div class="sc"><div class="slb">Dec balance</div><div class="sv w" id="scen_dec">—</div></div>
+        <button onclick="saveScenDefault()" style="font-size:10px;padding:5px 10px;background:rgba(15,184,184,0.12);border:1px solid rgba(15,184,184,0.3);border-radius:6px;color:var(--teal);cursor:pointer;font-family:var(--font);" title="Save current settings as default">
+          📌 Set as default
+        </button>
+        <div style="font-size:9px;color:var(--text3);text-align:center;" id="scen_default_note"></div>
+      </div>
+
+    </div>
+    <div style="margin-top:16px;height:320px;position:relative;"><canvas id="cbal_scen"></canvas></div>
+    <div style="margin-top:12px;font-size:11px;color:var(--text3);line-height:1.6;">
+      <strong style="color:var(--text2)">Methodology:</strong>
+      Pipeline: 100% face value split equally Aug–Dec · 2-month CCC (no cash before Aug).
+      Workforce cost: base from CF_f row 23 + 20% of pipeline realized that month.
+      Payroll from CF_f row 35 · live per month.
+    </div>
+  </div>
+  <!-- Scenario detail table -->
+  <!-- Scenario Builder -->
+  <div class="card mb" style="border-color:rgba(15,184,184,.28);">
+    <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:16px;">📋 Scenario Projection — Monthly Detail</div>
+    <div style="overflow-x:auto;">
+      <table class="vt" id="scen_table" style="min-width:900px;">
+        <thead>
+          <tr>
+            <th style="text-align:left">Month</th><th>Type</th>
+            <th>Cash In</th><th style="color:var(--coral)">Pipeline High</th>
+            <th style="color:var(--amber)">Pipeline Med</th><th>Total In</th>
+            <th>Base Out</th><th style="color:var(--coral)">Loans</th>
+            <th style="color:var(--coral)">Tax</th><th style="color:var(--amber)">Payroll Save</th>
+            <th>Total Out</th><th>Net Flow</th><th>Balance</th>
+          </tr>
+        </thead>
+        <tbody id="scen_tbody"></tbody>
+        <tfoot id="scen_tfoot"></tfoot>
+      </table>
+    </div>
+    <div style="font-size:10px;color:var(--text3);margin-top:10px;line-height:1.6;">
+      * Table reflects scenario controls above · Pipeline High (blue) · Pipeline Medium (amber) · 2-month CCC applied
+    </div>
+
+</div>
+</div>
+
+
+<!-- ══════════ PIPELINE ══════════ -->
+<div class="page" id="page-pipe">
+  <div class="slabel"><span>Pipeline</span> — Active Opportunities</div>
+  <div class="ps-row">
+    <div class="ps h"><div class="psl">High Probability</div><div class="psv" id="ps_high">—</div></div>
+    <div class="ps m"><div class="psl">Medium Probability</div><div class="psv" id="ps_med">—</div></div>
+    <div class="ps l"><div class="psl">Low Probability</div><div class="psv" id="ps_low">—</div></div>
+    <div class="ps"><div class="psl">Total Pipeline</div><div class="psv" id="ps_total" style="color:var(--text)">—</div></div>
+  </div>
+  <div class="pl">
+    <div class="ptc">
+      <div style="padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Active Opportunities</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="tl">Sort by</span>
+          <select class="ts" id="pipeSortTog" onchange="sortPipeline()" style="font-size:11px;">
+            <option value="val">Value ↓</option>
+            <option value="prob" selected>Probability ↓ (H→M→L)</option>
+            <option value="high">High only first</option>
+            <option value="med">Medium only first</option>
+            <option value="low">Low only first</option>
+          </select>
+        </div>
+      </div>
+      <table class="pt"><thead><tr><th style="width:28px">#</th><th>Company</th><th>Probability</th><th>Est. Value</th></tr></thead><tbody id="pb"></tbody></table>
+    </div>
+    <div class="dc">
+      <div class="ctitle" style="margin-bottom:12px">Split by Probability</div>
+      <div class="dw"><canvas id="donut" style="max-width:240px;max-height:240px"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ COLLECTIONS ══════════ -->
+<div class="page" id="page-dso">
+  <div class="slabel"><span>Collections & DSO</span> — Invoice to Cash Lag Analysis</div>
+  <div class="dso-grid">
+    <div class="cm t"><div class="cml">Avg DSO</div><div class="cmv t" id="dso_avg">—</div><div class="cms">Days to collect</div></div>
+    <div class="cm a"><div class="cml">Median DSO</div><div class="cmv a" id="dso_med">—</div><div class="cms">50th percentile</div></div>
+
+    <div class="cm a"><div class="cml">Dominant Payment Term</div><div class="cmv a">1 month</div><div class="cms">Most common</div></div>
+  </div>
+  <!-- Collections scorecards -->
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px;">
+    <div class="cm g"><div class="cml">YTD Collected</div><div class="cmv g" id="col_ytd">—</div><div class="cms">Actual cash in Jan–today</div></div>
+    <div class="cm a"><div class="cml">Invoices Outstanding</div><div class="cmv a" id="col_inv_out" style="color:var(--amber)">—</div><div class="cms">Status=Invoiced · live</div></div>
+
+    <div class="cm a"><div class="cml">Draft (To Invoice)</div><div class="cmv a" id="col_not_inv">—</div><div class="cms">Status=Draft · col L</div></div>
+    <div class="cm t"><div class="cml">Base Forecast</div><div class="cmv t" id="col_fcst_np">—</div><div class="cms">Full year cIF</div></div>
+    <div class="cm t"><div class="cml">Total Forecast + Pipeline</div><div class="cmv t" id="col_fcst_p">—</div><div class="cms">Base + High + Medium</div></div>
+  </div>
+  <div class="two">
+    <div class="card accent mb">
+      <div class="ch">
+        <div><div class="ctitle">DSO Trend — Days to Collect by Month</div><div class="csub">Average days from invoice to payment · Live from Invoice Tracker</div></div>
+        <div class="scr">
+          <div class="sc a"><div class="slb">Avg DSO</div><div class="sv a" id="dso_avg_sc">—</div></div>
+          <div class="sc"><div class="slb">Target</div><div class="sv w">30d</div></div>
+        </div>
+      </div>
+      <div class="cw"><canvas id="dso_trend"></canvas></div>
+    </div>
+    <div class="card accent mb">
+      <div class="ch">
+        <div><div class="ctitle">Invoiced vs Collected — Monthly</div><div class="csub">Revenue recognised vs cash received</div></div>
+      </div>
+      <div class="cw"><canvas id="inv_vs_col"></canvas></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="card mb">
+      <div class="ch">
+        <div><div class="ctitle">Collections — Actual vs Forecast</div><div class="csub">Line = actual · Bars = forecast</div></div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div class="scr">
+            <div class="sc g"><div class="slb">YTD Actual</div><div class="sv g" id="col_sc_actual">—</div></div>
+            <div class="sc t"><div class="slb">Full Year Forecast</div><div class="sv t" id="col_sc_fcst">—</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="tl">Forecast</span>
+            <select class="ts" id="colFcstTog" style="font-size:11px;">
+              <option value="nopipe">No Pipeline</option>
+              <option value="pipe">Incl Pipeline</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="cw short"><canvas id="col_fwd"></canvas></div>
+    </div>
+    <div class="card mb">
+      <div class="ch"><div><div class="ctitle">Invoice Gap — Invoiced vs Cash Received</div><div class="csub">The lag between recognising revenue and receiving cash</div></div></div>
+      <div class="cw short"><canvas id="inv_gap"></canvas></div>
+    </div>
+  </div>
+  <!-- Outstanding by customer -->
+  <div class="out-table-wrap mb">
+    <div style="padding:14px 16px 10px;font-size:13px;font-weight:700;color:var(--text)">Outstanding Invoices by Customer</div>
+    <table>
+      <thead><tr><th>#</th><th>Customer</th><th>Project</th><th>Amount Outstanding</th><th>% of Total</th></tr></thead>
+      <tbody id="out_tbody"></tbody>
+      <tfoot><tr><td></td><td colspan="2"><strong>Total Outstanding</strong></td><td><strong id="out_total_val">—</strong></td><td><strong>100%</strong></td></tr></tfoot>
+    </table>
+  </div>
+  <!-- To be invoiced by customer -->
+  <div class="out-table-wrap">
+    <div style="padding:14px 16px 10px;font-size:13px;font-weight:700;color:var(--text)">To Be Invoiced by Customer</div>
+    <table>
+      <thead><tr><th>#</th><th>Customer</th><th>Project</th><th>Amount to be invoiced (no VAT)</th><th>% of Total</th></tr></thead>
+      <tbody id="not_inv_tbody"></tbody>
+      <tfoot><tr><td></td><td colspan="2"><strong>Total Not Yet Invoiced</strong></td><td><strong id="not_inv_total">—</strong></td><td><strong>100%</strong></td></tr></tfoot>
+    </table>
+  </div>
+</div>
+
+
+<script>
+
+
+// ═══════════════════════════════════════════════════════════════
+// DATA PARSING UTILITIES — header-based, label-based access
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Build a column-index map from a CSV header row.
+ * Supports multiple alias names per field for resilience.
+ * @param {string[]} headerRow  - rows[0] from parsed CSV
+ * @param {Object}   schema     - { fieldName: ['Alias1','Alias 2', ...] }
+ * @param {Object}   fallbacks  - { fieldName: hardcodedIndex }  (used if header not found)
+ * @returns {Object} { fieldName: resolvedIndex }
+ */
+function mapHeaders(headerRow, schema, fallbacks) {
+  const hdr = headerRow || [];
+  const result = {};
+  Object.keys(schema).forEach(function(field) {
+    const aliases = schema[field];
+    let found = -1;
+    // Pass 1: exact match
+    for (let a = 0; a < aliases.length && found < 0; a++) {
+      const alias = aliases[a].toLowerCase().trim();
+      found = hdr.findIndex(function(h) {
+        return h && h.toString().toLowerCase().trim() === alias;
+      });
+    }
+    // Pass 2: includes match (partial)
+    if (found < 0) {
+      for (let a = 0; a < aliases.length && found < 0; a++) {
+        const alias = aliases[a].toLowerCase().trim();
+        found = hdr.findIndex(function(h) {
+          return h && h.toString().toLowerCase().indexOf(alias) > -1;
+        });
+      }
+    }
+    result[field] = found >= 0 ? found : (fallbacks && fallbacks[field] !== undefined ? fallbacks[field] : -1);
+  });
+  return result;
+}
+
+/**
+ * Create a named-property object from a raw CSV row using a column map.
+ * @param {string[]} rawRow   - single CSV row array
+ * @param {Object}   colMap   - { fieldName: columnIndex } from mapHeaders()
+ * @returns {Object} { fieldName: rawValue }
+ */
+function createRowObject(rawRow, colMap) {
+  const obj = {};
+  Object.keys(colMap).forEach(function(field) {
+    const idx = colMap[field];
+    obj[field] = idx >= 0 ? (rawRow[idx] || '') : '';
+  });
+  return obj;
+}
+
+/**
+ * Find a row where a specific column contains an expected label.
+ * @param {string[][]} rows       - all CSV rows
+ * @param {string}     label      - text to match (case-insensitive, trimmed)
+ * @param {number}     colIndex   - which column to check (default 0)
+ * @returns {string[]|null}
+ */
+function findRowByLabel(rows, label, colIndex) {
+  const col = colIndex || 0;
+  const target = label.toLowerCase().trim();
+  for (let i = 0; i < rows.length; i++) {
+    if ((rows[i][col] || '').toString().toLowerCase().trim() === target) return rows[i];
+  }
+  return null;
+}
+
+/**
+ * Find a row where MULTIPLE columns match expected labels simultaneously.
+ * Used for CF_f where rows are identified by col B + col C + col D.
+ * @param {string[][]} rows    - all CSV rows
+ * @param {Object}     match   - { colIndex: 'expectedLabel', ... }
+ * @returns {string[]|null}
+ */
+function findRowByMultiLabel(rows, match) {
+  const keys = Object.keys(match).map(Number);
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (keys.every(function(k) {
+      return (r[k] || '').toString().toLowerCase().trim() === match[k].toLowerCase().trim();
+    })) return r;
+  }
+  return null;
+}
+
+// ── SCHEMAS ────────────────────────────────────────────────────────
+// Each schema maps a semantic field name to an array of possible header strings.
+// First match wins. Fallback indices (3rd arg to mapHeaders) are used if nothing matches.
+
+const stagingSchema = {
+  date:       ['Date', 'Month', 'Period'],
+  year:       ['Year'],
+  rA:         ['Revenue Invoiced (A)', 'Total Revenue Invoiced (A)', 'Revenue (A)'],
+  rF:         ['Total Revenue (F)', 'Revenue (F)', 'Revenue Forecast'],
+  eF:         ['Total Expenses (F)', 'Expenses (F)', 'Total Expenses Forecast'],
+  eAcol:      ['Total Expenses (A)', 'Expenses (A)', 'Total Expenses Actual'],   // col N
+  eFonly:     ['Expenses (F) only', 'Expenses only (F)', 'Operating Expenses (F)'], // col O fallback
+  pFn:        ['Op Profit (F) no pipeline', 'Operating Profit (F) no pipe', 'Op Profit (F)'],
+  pFp:        ['Op Profit (F) incl pipeline', 'Operating Profit (F) pipeline', 'Op Profit (F) pipeline'],
+  pA:         ['Op Profit (A)', 'Operating Profit (A)', 'Operating Profit Actual'],
+  pl:         ['Pipeline', 'Pipeline (F)', 'Pipeline revenue'],
+  sA:         ['Sales (A)', 'Sales Actual', 'Total Sales (A)'],
+  sF:         ['Sales (F)', 'Sales Forecast'],
+  sF_pipe:    ['Sales (F) incl pipeline', 'Sales (F) pipeline', 'Sales Forecast pipeline'],
+  sF_nopipe:  ['Sales (F) no pipeline', 'Sales Forecast no pipeline'],
+  gA:         ['Grants (A)', 'Grants Actual', 'Total Grants (A)'],
+  gF:         ['Grants (F)', 'Grants Forecast'],
+  done:       ['Revenue Invoiced (A)', 'Total Revenue Invoiced (A)', 'Revenue (A)'], // same as rA — row is 'done' when rA != 0
+};
+
+const stagingFallbacks = {
+  date:0, year:2, rA:3, rF:7, eF:12, eAcol:13, eFonly:14,
+  pFn:16, pFp:17, pA:18, pl:5, sA:19, sF:20, sF_pipe:21, sF_nopipe:22, gA:25, gF:29, done:3
+};
+
+const invoiceSchema = {
+  invoiceDate:   ['Invoice_Date', 'Invoice Date', 'Date'],
+  paymentStatus: ['Payment_status', 'Payment Status'],
+  status:        ['Status', 'Invoice Status'],  // col E — Draft/Invoiced/Pipeline/etc
+  customer:      ['Customer', 'Client', 'Customer Name'],
+  project:       ['Project_name', 'Project Name', 'Project'],
+  invoiceNo:     ['Invoice_number', 'Invoice No', 'Invoice #'],
+  company:       ['Company'],
+  amountNoVat:   ['Amount_noVAT', 'Amount (no VAT)', 'Amount no VAT', 'Net Amount'],
+  amountGross:   ['Amount_wVAT', 'Amount (gross)', 'Amount with VAT'],
+  collectionDate:['Actual_collection_Date', 'Actual collection Date', 'Collection Date', 'Payment Date'],
+  monthLabel:    ['Actual_Collection_month', 'Actual Collection month', 'Collection Month'],
+  amountDso:     ['Actual_Payment', 'Actual Payment', 'Amount (DSO)'],
+  outstanding:   ['Amount_Outstanding', 'Amount Outstanding', 'Outstanding', 'Balance Due'],
+  notInvoicedAmt:['Amount_noVAT', 'Amount (no VAT)', 'Amount no VAT', 'Net Amount'],
+};
+
+const invoiceFallbacks = {
+  invoiceDate:1, paymentStatus:3, status:4, customer:7, amountNoVat:11,
+  collectionDate:16, monthLabel:17, amountDso:18, outstanding:20,
+  notInvoicedAmt:11, project:8, company:10, amountGross:12
+};
+
+const cffSchema = {
+  category:   ['Category', 'Type', 'Cash Flow Category'],
+  subCategory:['Sub-Category', 'Sub Category', 'SubCategory'],
+  label:      ['Label', 'Description', 'Item'],
+  // Monthly values resolved by offset from Jan column — see processCFF
+};
+
+const cffFallbacks = { category:1, subCategory:2, label:3 };
+
+// Shared: resolved column maps (populated on first fetch, reused)
+window._stagingColMap  = null;
+window._invoiceColMap  = null;
+window._cffColMap      = null;
+// ═══════════════════════════════════════════════════════════════════
+
+const URLS = {
+  staging:  'https://docs.google.com/spreadsheets/d/e/2PACX-1vRecJwmZ37UJBcjtITDI-Robu7NJXObhXUIkFSncXPfgaKKyWIwd21lLH3U9GtfVBmxr7iCTcUI3FVo/pub?gid=914674636&single=true&output=csv',
+  cash:     'https://docs.google.com/spreadsheets/d/e/2PACX-1vRecJwmZ37UJBcjtITDI-Robu7NJXObhXUIkFSncXPfgaKKyWIwd21lLH3U9GtfVBmxr7iCTcUI3FVo/pub?gid=1763420424&single=true&output=csv',
+  pipeline: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRecJwmZ37UJBcjtITDI-Robu7NJXObhXUIkFSncXPfgaKKyWIwd21lLH3U9GtfVBmxr7iCTcUI3FVo/pub?gid=376865117&single=true&output=csv',
+  revenues: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRecJwmZ37UJBcjtITDI-Robu7NJXObhXUIkFSncXPfgaKKyWIwd21lLH3U9GtfVBmxr7iCTcUI3FVo/pub?gid=1731705433&single=true&output=csv',
+  db1:      'https://docs.google.com/spreadsheets/d/e/2PACX-1vRecJwmZ37UJBcjtITDI-Robu7NJXObhXUIkFSncXPfgaKKyWIwd21lLH3U9GtfVBmxr7iCTcUI3FVo/pub?gid=1289407979&single=true&output=csv',
+  invoices: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRecJwmZ37UJBcjtITDI-Robu7NJXObhXUIkFSncXPfgaKKyWIwd21lLH3U9GtfVBmxr7iCTcUI3FVo/pub?gid=1097401785&single=true&output=csv',
+  cff:      'https://docs.google.com/spreadsheets/d/e/2PACX-1vRecJwmZ37UJBcjtITDI-Robu7NJXObhXUIkFSncXPfgaKKyWIwd21lLH3U9GtfVBmxr7iCTcUI3FVo/pub?gid=1467204008&single=true&output=csv',
+};
+
+const pv=v=>{if(!v)return 0;const s=v.trim().replace(/[\$,\s%]/g,'').replace(/\(/g,'-').replace(/\)/g,'');if(s===''||s==='-'||s.includes('#'))return 0;return parseFloat(s)||0;};
+const fmt=v=>{if(v==null)return'—';const a=Math.abs(v),s=v<0?'-':'';if(a>=1e6)return s+'$'+(a/1e6).toFixed(2)+'M';if(a>=1000)return s+'$'+(a/1000).toFixed(1)+'K';return s+'$'+a.toFixed(0);};
+const fN=v=>{const a=Math.abs(v),s=v<0?'-':'';if(a>=1000)return s+(a/1000).toFixed(1)+'K';return s+a.toFixed(0);};
+const fC=v=>(v<0?'-':'')+'$'+Math.abs(Math.round(v)).toLocaleString();
+const fPct=(n,d)=>d?(n/Math.abs(d)*100).toFixed(1)+'%':'—';
+
+const parseCSV=text=>{const rows=[];let row=[],cur='',inQ=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){inQ=!inQ;}else if(c===','&&!inQ){row.push(cur);cur='';}else if((c==='\n'||c==='\r')&&!inQ){if(cur||row.length){row.push(cur);rows.push(row);}row=[];cur='';}else cur+=c;}if(cur||row.length){row.push(cur);rows.push(row);}return rows;};
+
+// ═══════════════════════════════════════════════════════════════════
+// DEMO MODE — disguise real customer / project names with stable fakes
+// ═══════════════════════════════════════════════════════════════════
+const DEMO_MODE = true;
+const DEMO_CUSTOMERS = [
+  'Acme Industries','Globex Trading','Initech Solutions','Hooli Group','Stark Holdings',
+  'Wayne Enterprises','Soylent Foods','Umbrella Logistics','Vandelay Imports','Massive Dynamic',
+  'Pied Piper','Aperture Co.','Cyberdyne Systems','Tyrell Group','Wonka Brands',
+  'Oceanic Partners','Dunder Mifflin','Sterling Cooper','Bluth Holdings','Pendant Publishing',
+  'Nakatomi Trading','Weyland Corp','Gringotts Capital','Spacely Sprockets','Cogswell Co.',
+  'Planet Express','Black Mesa','Rekall Ventures','Tessier-Ashpool','Buy n Large',
+];
+const DEMO_PROJECTS = [
+  'Phoenix','Atlas','Orion','Quantum','Mercury','Apollo','Falcon','Horizon','Vanguard','Aurora',
+  'Nimbus','Sequoia','Olympus','Pulsar','Helios','Magellan','Polaris','Cascade','Beacon','Compass',
+  'Catalyst','Summit','Voyager','Tempest','Solstice','Eclipse','Meridian','Onyx','Cobalt','Lumen',
+];
+const _disguiseCache = { customer: new Map(), project: new Map() };
+function disguise(real, type){
+  if(!DEMO_MODE) return real;
+  const s = (real||'').trim();
+  if(!s) return real;
+  const cache = _disguiseCache[type];
+  if(cache.has(s)) return cache.get(s);
+  const pool = type==='customer' ? DEMO_CUSTOMERS : DEMO_PROJECTS;
+  const idx = cache.size;
+  const fake = idx < pool.length ? pool[idx] : (type==='customer'?'Customer ':'Project ') + (idx+1);
+  cache.set(s, fake);
+  return fake;
+}
+function applyDisguise(rows, custCol, projCol){
+  if(!DEMO_MODE || !rows || rows.length < 2) return;
+  for(let i=1;i<rows.length;i++){
+    const r = rows[i]; if(!r) continue;
+    if(custCol!=null && r[custCol]) r[custCol] = disguise(r[custCol],'customer');
+    if(projCol!=null && r[projCol]) r[projCol] = disguise(r[projCol],'project');
+  }
+}
+// ═══════════════════════════════════════════════════════════════════
+
+Chart.defaults.font.family="'DM Sans',sans-serif";Chart.defaults.font.size=11;Chart.defaults.color='#64748b';
+const teal='#0fb8b8',tA='rgba(15,184,184,0.65)',coral='#ff6b6b',cA='rgba(255,107,107,0.65)',
+      cDim='rgba(255,107,107,0.18)',green='#2ECC8F',cyan='rgba(103,232,249,0.7)',
+      amber='#f5a623',aDim='rgba(245,166,35,0.22)',tDim='rgba(15,184,184,0.18)';
+
+const L26=["Jan '26","Feb '26","Mar '26","Apr '26","May '26","Jun '26","Jul '26","Aug '26","Sep '26","Oct '26","Nov '26","Dec '26"];
+const L26H=L26.slice(0,6);
+const L25=["Jan '25","Feb '25","Mar '25","Apr '25","May '25","Jun '25","Jul '25","Aug '25","Sep '25","Oct '25","Nov '25","Dec '25"];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let charts={};
+const destroyChart=id=>{if(charts[id]){charts[id].destroy();delete charts[id];}};
+const bO=(st=false)=>({
+  responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top',labels:{boxWidth:10,padding:14,color:'#94a3b8',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
+    tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fN(c.parsed.y)}}},
+  scales:{x:{stacked:st,grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+    y:{stacked:st,grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>fN(v),color:'#64748b'}}}
+});
+
+async function fetchCSV(url){const r=await fetch(url);if(!r.ok)throw new Error('fetch failed: '+url+' status '+r.status);return parseCSV(await r.text());}
+
+async function loadAllData(){
+  document.getElementById('loadingOverlay').classList.remove('hidden');
+  document.getElementById('refreshBtn').classList.add('loading');
+  document.getElementById('errorBar').style.display='none';
+  if(window.location.protocol==='file:'){
+    document.getElementById('loadingOverlay').classList.add('hidden');
+    document.getElementById('errorBar').innerHTML='⚠ Opening locally — live data unavailable. Upload to <a href="https://netlify.com/drop" target="_blank" style="color:var(--teal)">netlify.com/drop</a> to enable live data.';
+    document.getElementById('errorBar').style.display='block';
+    document.getElementById('refreshBtn').classList.remove('loading');
+    return;
+  }
+  try{
+    const[stRows,cashRows,revRows,db1Rows,invRows,cffRows]=await Promise.all([fetchCSV(URLS.staging),fetchCSV(URLS.cash),fetchCSV(URLS.revenues),fetchCSV(URLS.db1),fetchCSV(URLS.invoices),fetchCSV(URLS.cff)]);
+    processStaging(stRows);
+    processCash(cashRows);
+    processRevenues(revRows);
+    processDB1(db1Rows);
+    processInvoices(invRows);
+    processCFF(cffRows);
+    loadScenDefaults();
+    setTimeout(buildScenChart,300); // after all data loaded
+    setTimeout(updateRunwayCard,  50);  // after DB1 sets _db1Loans/_db1Taxes
+    document.getElementById('hDate').textContent='v14May-align · Updated '+new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    buildDSO();
+  }catch(e){
+    console.error('Load error:', e);
+    // Try each URL individually to find which one fails
+    const results = [];
+    for(const [name, url] of Object.entries(URLS)){
+      try{
+        const r = await fetch(url);
+        results.push(name+': '+(r.ok?'OK '+r.status:'FAIL '+r.status));
+      }catch(fe){
+        results.push(name+': ERROR - '+fe.message);
+      }
+    }
+    document.getElementById('errorBar').innerHTML=
+      '⚠ Data load failed. Details: '+results.join(' | ')+
+      '<br>Error: '+e.message+
+      '<br>Try hard-refreshing the page (Ctrl+Shift+R / Cmd+Shift+R) or check the sheet is published as CSV.';
+    document.getElementById('errorBar').style.display='block';
+    document.getElementById('hDate').textContent='Data load failed';
+  }
+  document.getElementById('loadingOverlay').classList.add('hidden');
+  document.getElementById('refreshBtn').classList.remove('loading');
+}
+
+// ─── STAGING ──────────────────────────────────────────────────────
+function processStaging(rows){
+  // Resolve columns from header row using stagingSchema — resilient to column shifts
+  window._stagingColMap = mapHeaders(rows[0], stagingSchema, stagingFallbacks);
+  const C = window._stagingColMap;
+
+  const s25=[],s26=[];
+  for(let i=1;i<rows.length;i++){
+    const r=rows[i];
+    if(!r[C.date]||!r[C.date].trim())continue;
+    const yr=parseInt(r[C.year]);if(!yr)continue;
+
+    const rAval   = pv(r[C.rA]);
+    const eAraw   = pv(r[C.eAcol]);
+    const eFonly  = pv(r[C.eFonly]);
+
+    const d={
+      date:     r[C.date].trim(),
+      yr,
+      rA:       rAval,                              // Revenue Actual
+      rF:       pv(r[C.rF]),                        // Revenue Forecast incl pipeline
+      eA:       eAraw!==0 ? eAraw : eFonly,         // Expenses Actual (col N if filled, else col O)
+      eF:       pv(r[C.eF]),                        // Expenses Forecast
+      eFonly:   eFonly,                              // Expenses Forecast only
+      eA_raw:   eAraw,                              // Expenses Actual raw (col N)
+      pFn:      pv(r[C.pFn]),                       // Op Profit Forecast no pipeline
+      pFp:      pv(r[C.pFp]),                       // Op Profit Forecast incl pipeline
+      pA:       pv(r[C.pA]),                        // Op Profit Actual
+      pl:       pv(r[C.pl]),                        // Pipeline flag
+      sA:       pv(r[C.sA]),                        // Sales Actual
+      sF:       pv(r[C.sF]),                        // Sales Forecast static
+      sF_pipe:  pv(r[C.sF_pipe]),                   // Sales Forecast incl pipeline
+      sF_nopipe:pv(r[C.sF_nopipe]),                 // Sales Forecast no pipeline
+      sFpipe:   pv(r[C.sF_pipe]),                   // alias
+      sFnopipe: pv(r[C.sF_nopipe]),                 // alias
+      gA:       pv(r[C.gA]),                        // Grants Actual
+      gF:       r.length>30 ? pv(r[C.gF]) : 0,     // Grants Forecast
+      done:     rAval !== 0
+    };
+    if(yr===2026)s26.push(d);else if(yr===2025)s25.push(d);
+  }
+
+  // 2025 summary
+  const t25={rA:0,sA:0,gA:0,eA:0,pA:0};
+  s25.forEach(r=>{t25.rA+=r.rA;t25.sA+=r.sA;t25.gA+=r.gA;t25.eA+=r.eA;t25.pA+=r.pA;});
+  document.getElementById('yc2025').innerHTML=`
+    <div><div class="ycl">Total Revenue (A)</div><div class="ycv" style="color:var(--teal)">${fC(t25.rA)}</div></div>
+    <div><div class="ycl">Total Expenses (A)</div><div class="ycv" style="color:var(--coral)">${fC(t25.eA)}</div></div>
+    <div><div class="ycl">Sales (A)</div><div class="ycv" style="color:${t25.sA>=0?'var(--text)':'var(--coral)'}">${fC(t25.sA)}</div><div class="ycs">${fPct(t25.sA,t25.rA)} of revenue</div></div>
+    <div><div class="ycl">Grants (A)</div><div class="ycv" style="color:var(--green)">${fC(t25.gA)}</div><div class="ycs">${fPct(t25.gA,t25.rA)} of revenue</div></div>
+    <div><div class="ycl">Operating Profit (A)</div><div class="ycv" style="color:${t25.pA>=0?'var(--green)':'var(--coral)'}">${fC(t25.pA)}</div><div class="ycs">Margin: ${fPct(t25.pA,t25.rA)}</div></div>
+    <div></div>`;
+  const sc25=document.getElementById('sc_p25');
+  if(sc25){sc25.textContent=fmt(t25.pA);sc25.className='sv '+(t25.pA>=0?'g':'r');}
+  const sc25w=document.getElementById('sc_p25')?.closest('.sc');
+  if(sc25w)sc25w.className='sc '+(t25.pA>=0?'g':'r');
+  document.getElementById('sc_m25').textContent=fPct(t25.pA,t25.rA);
+
+  // 2026 YTD
+  const done26=s26.filter(r=>r.done);
+  const t26={rA:0,sA:0,gA:0,eA:0,pA:0,rF:0};
+  done26.forEach(r=>{t26.rA+=r.rA;t26.sA+=r.sA;t26.gA+=r.gA;t26.eA+=r.eA;t26.pA+=r.pA;t26.rF+=r.rF;});
+  const totRF26=s26.reduce((s,r)=>s+r.rF,0);
+  document.getElementById('yc2026').innerHTML=`
+    <div><div class="ycl">Revenue (A) YTD</div><div class="ycv" style="color:var(--teal)">${fC(t26.rA)}</div><div class="ycs">${fPct(t26.rA,totRF26)} of ${fmt(totRF26)} target</div></div>
+    <div><div class="ycl">Full Year Forecast</div><div class="ycv" style="color:var(--text3)">${fC(totRF26)}</div></div>
+    <div><div class="ycl">Op Profit (A) YTD</div><div class="ycv" style="color:${t26.pA>=0?'var(--green)':'var(--coral)'}">${fC(t26.pA)}</div><div class="ycs">Margin: ${fPct(t26.pA,t26.rA)}</div></div>
+    <div><div class="ycl">Expenses (A) YTD</div><div class="ycv" style="color:var(--coral)">${fC(t26.eA)}</div></div>
+    <div><div class="ycl">Sales (A) YTD</div><div class="ycv" style="color:${t26.sA>=0?'var(--text)':'var(--coral)'}">${fC(t26.sA)}</div></div>
+    <div><div class="ycl">Grants (A) YTD</div><div class="ycv" style="color:var(--green)">${fC(t26.gA)}</div></div>`;
+  const sc=document.getElementById('sc_pA');sc.textContent=fmt(t26.pA);sc.className='sv '+(t26.pA>=0?'g':'r');
+  document.getElementById('sc_pA_wrap').className='sc '+(t26.pA>=0?'g':'r');
+  document.getElementById('sc_mA').textContent=fPct(t26.pA,t26.rA);
+  window._s26=s26; // ensure set before scorecard call
+  setTimeout(updateProfitScorecard,0);
+
+  // 2025 chart
+  destroyChart('c2025');
+  charts['c2025']=new Chart(document.getElementById('c2025'),{type:'bar',
+    data:{labels:L25.slice(0,s25.length),datasets:[
+      {label:'Sales',data:s25.map(r=>r.sA||null),backgroundColor:tA,stack:'s',order:2,borderRadius:2},
+      {label:'Grants',data:s25.map(r=>r.gA||null),backgroundColor:cyan,stack:'s',order:2,borderRadius:2},
+      {label:'Expenses',data:s25.map(r=>r.eA||null),backgroundColor:cA,stack:'s',order:2,borderRadius:2},
+      {label:'Op Profit',data:s25.map(r=>r.pA),type:'line',borderColor:green,borderWidth:2,pointRadius:3,pointBackgroundColor:s25.map(r=>r.pA<0?coral:green),fill:false,tension:0.3,order:1,segment:{borderColor:ctx=>s25[ctx.p1DataIndex]?.pA<0?coral:green}}
+    ]},options:bO(true)});
+
+  // 2026 actual chart
+  destroyChart('c2026a');
+  charts['c2026a']=new Chart(document.getElementById('c2026a'),{type:'bar',
+    data:{labels:L26,datasets:[
+      {label:'Sales',data:s26.map(r=>r.done?r.sA:null),backgroundColor:tA,stack:'s',order:2,borderRadius:2},
+      {label:'Grants',data:s26.map(r=>r.done&&r.gA?r.gA:null),backgroundColor:cyan,stack:'s',order:2,borderRadius:2},
+      {label:'Expenses',data:s26.map(r=>r.done&&r.eA?r.eA:null),backgroundColor:cA,stack:'s',order:2,borderRadius:2},
+      {label:'Op Profit',data:s26.map(r=>r.done?r.pA:null),type:'line',borderColor:green,borderWidth:2,pointRadius:3,pointBackgroundColor:s26.map(r=>r.pA<0?coral:green),fill:false,tension:0.3,order:1,segment:{borderColor:ctx=>s26[ctx.p1DataIndex]?.pA<0?coral:green}}
+    ]},options:bO(true)});
+
+  // Sales vs Forecast — 12 months with pipeline toggle
+  window._s26=s26;
+  buildSalesChart();
+
+  // Forecast chart
+  window._s26=s26;
+  const fd=buildFD(true,s26);
+  destroyChart('c2026f');
+  // Visually distinguish actual months (solid) vs forecast (striped/lighter)
+  const fcstBgSales = fd.map(r=>r.done?tA:'rgba(15,184,184,0.25)');
+  const fcstBgExp   = fd.map(r=>r.done?cA:'rgba(255,107,107,0.22)');
+  const fcstBgGrant = fd.map(r=>r.done?cyan:'rgba(103,232,249,0.3)');
+  charts['c2026f']=new Chart(document.getElementById('c2026f'),{type:'bar',
+    data:{labels:L26,datasets:[
+      {label:'Sales (A/F)',data:fd.map(r=>r.s||null),backgroundColor:fcstBgSales,stack:'r',order:2,borderRadius:2,
+       borderColor:fd.map(r=>r.done?teal:'rgba(15,184,184,0.5)'),borderWidth:fd.map(r=>r.done?0:1)},
+      {label:'Grants (A/F)',data:fd.map(r=>r.g||null),backgroundColor:fcstBgGrant,stack:'r',order:2,borderRadius:2},
+      {label:'Pipeline',data:fd.map(r=>r.pl||null),backgroundColor:'rgba(245,166,35,0.55)',borderColor:'rgba(245,166,35,0.8)',borderWidth:1,stack:'r',order:2,borderRadius:2},
+      {label:'Expenses (A/F)',data:fd.map(r=>r.e||null),backgroundColor:fcstBgExp,stack:'r',order:2,borderRadius:2,
+       borderColor:fd.map(r=>r.done?coral:'rgba(255,107,107,0.45)'),borderWidth:fd.map(r=>r.done?0:1)},
+      {label:'Op Profit',data:fd.map(r=>r.pr),type:'line',
+       borderColor:green,borderWidth:2,
+       pointRadius:3,
+       pointBackgroundColor:fd.map(r=>r.pr<0?coral:(r.done?green:'rgba(46,204,143,0.4)')),
+       pointBorderColor:fd.map(r=>r.pr<0?coral:(r.done?green:'rgba(46,204,143,0.4)')),
+       fill:false,tension:0.3,order:1,
+       segment:{
+         borderColor:ctx=>fd[ctx.p1DataIndex]?.pr<0?coral:green,
+         borderDash:ctx=>fd[ctx.p1DataIndex]?.done?[]:[4,3]
+       }}
+    ]},options:{...bO(true),
+      plugins:{...bO(true).plugins,
+        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fN(c.parsed.y)}}}}});
+  updateF();
+  buildVarTable(s26);
+  buildVarTable25(s25);
+
+  // ── Q1 tab
+  buildQ1(s26,s25);
+  // ── Q2 tab
+  buildQ2(s26,s25);
+}
+
+function buildSalesChart(){
+  const s26=window._s26||[];if(!s26.length)return;
+  const usePipe=(document.getElementById('salesFcstTog')?.value||'pipe')==='pipe';
+  const doneRows=s26.filter(r=>r.done);
+  // Full year Sales and Op Profit forecast scorecards
+  const totSF_fy=s26.reduce((s,r)=>s+(usePipe?(r.sF_pipe||0):(r.sF_nopipe||0)),0);
+  const totPF_fy=s26.reduce((s,r)=>s+(usePipe?(r.pFp||0):(r.pFn||0)),0);
+  const scSales=document.getElementById('sc_sales_fy');
+  const scOp=document.getElementById('sc_op_fy');
+  const scOpW=document.getElementById('sc_op_fy_wrap');
+  if(scSales)scSales.textContent=fmt(totSF_fy);
+  if(scOp){scOp.textContent=fmt(totPF_fy);scOp.className='sv '+(totPF_fy>=0?'g':'r');}
+  if(scOpW)scOpW.className='sc '+(totPF_fy>=0?'g':'r');
+  const fcstData=s26.map(r=>usePipe?(r.sF_pipe||null):(r.sF_nopipe||null));
+  const fcstLabel=usePipe?'Sales (F) — Incl Pipeline':'Sales (F) — No Pipeline';
+  destroyChart('salesVs');
+  charts['salesVs']=new Chart(document.getElementById('salesVs'),{type:'bar',
+    data:{labels:L26,datasets:[
+      {label:'Sales (A)',data:s26.map(r=>r.done?(r.sA||null):null),backgroundColor:tA,borderRadius:3,order:2},
+      {label:fcstLabel,data:fcstData,type:'line',borderColor:amber,borderWidth:2,borderDash:[5,4],
+       pointRadius:s26.map((_,i)=>i<doneRows.length?5:3),
+       pointBackgroundColor:s26.map((_,i)=>i<doneRows.length?amber:'rgba(245,166,35,0.3)'),
+       fill:false,tension:0.3,order:1}
+    ]},options:{...bO(),plugins:{...bO().plugins,
+      tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y)}}}}});
+}
+function updateSalesChart(){buildSalesChart();}
+
+function buildVarTable25(s25){
+  const vt=document.getElementById('vt25');
+  if(!vt)return;
+  const MN25=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  vt.innerHTML='<thead><tr><th>Month</th><th>Revenue (A)</th><th>Revenue (F)</th><th>Rev Var $</th><th>Var %</th><th>Expenses (A)</th><th>Op Profit (A)</th><th>Op Profit (F)</th><th>Profit Var</th></tr></thead>';
+  const vb=document.createElement('tbody');
+  let tRA=0,tRF=0,tEA=0,tPA=0,totPF=0,totPVar=0;
+  s25.forEach((r,i)=>{
+    const va=r.rA-r.rF,vp=r.rF?(va/Math.abs(r.rF)*100).toFixed(0):null;
+    tRA+=r.rA;tRF+=r.rF;tEA+=r.eA;tPA+=r.pA;
+    const pFval2=r.pFp||r.pFn||0;totPF+=pFval2;totPVar+=(r.pA&&pFval2?r.pA-pFval2:0);
+    const tr=document.createElement('tr');
+    const vaClass=va>=0?'pos':'neg';
+    const paClass=r.pA>=0?'pos':'neg';
+    const pFval=r.pFp||r.pFn||0;
+    const pVar=r.pA&&pFval?(r.pA-pFval):null;
+    const pVarClass=pVar!=null?(pVar>=0?'pos':'neg'):'';
+    tr.innerHTML='<td>'+(MN25[i]||i)+"'25</td>"
+      +'<td>'+(r.rA?fC(r.rA):'—')+'</td><td>'+fC(r.rF)+'</td>'
+      +'<td class="'+vaClass+'">'+fC(va)+'</td>'
+      +'<td class="'+vaClass+'">'+(vp?(va>=0?'+':'')+vp+'%':'—')+'</td>'
+      +'<td>'+(r.eA?fC(r.eA):'—')+'</td>'
+      +'<td class="'+paClass+'">'+(r.pA?fC(r.pA):'—')+'</td>'
+      +'<td>'+(pFval?fC(pFval):'—')+'</td>'
+      +'<td class="'+pVarClass+'">'+(pVar!=null?fC(pVar):'—')+'</td>';
+    vb.appendChild(tr);
+  });
+  const totVA=tRA-tRF;
+  const tf=document.createElement('tfoot');
+  const tvClass=totVA>=0?'pos':'neg';
+  const tpClass=tPA>=0?'pos':'neg';
+  const tPFClass=totPF>=0?'pos':'neg';
+  const tPVarClass=totPVar>=0?'pos':'neg';
+  tf.innerHTML='<tr><td><strong>Total</strong></td><td>'+fC(tRA)+'</td><td>'+fC(tRF)+'</td>'
+    +'<td class="'+tvClass+'"><strong>'+fC(totVA)+'</strong></td>'
+    +'<td class="'+tvClass+'"><strong>'+(tRF?(totVA/Math.abs(tRF)*100).toFixed(1)+'%':'—')+'</strong></td>'
+    +'<td>'+fC(tEA)+'</td>'
+    +'<td class="'+tpClass+'"><strong>'+fC(tPA)+'</strong></td>'
+    +'<td class="'+tPFClass+'"><strong>'+fC(totPF)+'</strong></td>'
+    +'<td class="'+tPVarClass+'"><strong>'+fC(totPVar)+'</strong></td></tr>';
+  vt.appendChild(vb);vt.appendChild(tf);
+}
+
+function buildFD(p,s26){return(s26||window._s26||[]).map(r=>({s:r.sF,g:r.gF,pl:p?r.pl:0,e:r.done?(r.eA||r.eF):r.eF,pr:p?r.pFp:r.pFn,done:r.done}));}
+function updateF(){
+  const s26=window._s26||[];if(!s26.length)return;
+  const p=document.getElementById('ftog').value==='pipe';
+  const d=buildFD(p,s26);
+  const tP=d.reduce((s,r)=>s+r.pr,0),tR=d.reduce((s,r)=>s+r.s+r.g+r.pl,0);
+  const pFel=document.getElementById('pF');if(pFel){pFel.textContent=fmt(tP);pFel.className='sv '+(tP>=0?'g':'r');} const pFwrap=document.getElementById('pF_wrap');if(pFwrap)pFwrap.className='sc '+(tP>=0?'g':'r');
+  document.getElementById('mF').textContent=tR>0?(tP/tR*100).toFixed(0)+'%':'—';
+  if(charts['c2026f']){
+    const c=charts['c2026f'];
+    c.data.datasets[0].data=d.map(r=>r.s||null);
+    c.data.datasets[0].backgroundColor=d.map(r=>r.done?tA:'rgba(15,184,184,0.25)');
+    c.data.datasets[3].data=d.map(r=>r.e||null);
+    c.data.datasets[3].backgroundColor=d.map(r=>r.done?cA:'rgba(255,107,107,0.22)');
+    c.data.datasets[2].data=d.map(r=>r.pl||null);
+    c.data.datasets[4].data=d.map(r=>r.pr);
+    c.data.datasets[4].pointBackgroundColor=d.map(r=>r.pr<0?coral:(r.done?green:'rgba(46,204,143,0.4)'));
+    c.data.datasets[4].pointBorderColor=d.map(r=>r.pr<0?coral:(r.done?green:'rgba(46,204,143,0.4)'));
+    c.update();
+  }
+}
+
+function buildVarTable(s26){
+  const vt=document.getElementById('vt');
+  vt.innerHTML='<thead><tr><th>Month</th><th>Revenue (A)</th><th>Revenue (F)</th><th>Rev Var $</th><th>Rev Var %</th><th>Expenses (A)</th><th>Expenses (F)</th><th>Exp Var $</th><th>Exp Var %</th><th>Op Profit (A)</th></tr></thead>';
+  const vb=document.createElement('tbody');
+  let tRA=0,tRF=0,tEA=0,tEF=0,tPA=0;
+  s26.forEach((r,i)=>{
+    const va=r.done?(r.rA-r.rF):null,vp=r.done&&r.rF?(va/Math.abs(r.rF)*100).toFixed(0):null;
+    if(r.done){tRA+=r.rA;tRF+=r.rF;tEA+=r.eA;tEF+=r.eF;tPA+=r.pA;}
+    const tr=document.createElement('tr');
+    const evA=r.done?r.eA:null;
+    const evF=r.eF;
+    const evar=evA!==null&&evF?(evA-evF):null;
+    const evarp=evA!==null&&evF?(evar/Math.abs(evF)*100).toFixed(0):null;
+    tr.innerHTML=`<td>${MN[i]||i}'26${r.done?'':' <span style="color:var(--text3);font-size:10px">(F)</span>'}</td>
+      <td>${r.done&&r.rA?fC(r.rA):'—'}</td><td>${fC(r.rF)}</td>
+      <td class="${va!=null?(va>=0?'pos':'neg'):''}">${va!=null?fC(va):'—'}</td>
+      <td class="${vp!=null?(va>=0?'pos':'neg'):''}">${vp!=null?(va>=0?'+':'')+vp+'%':'—'}</td>
+      <td>${r.done&&r.eA?fC(r.eA):'—'}</td><td>${fC(r.eF)}</td>
+      <td class="${evar!=null?(evar<=0?'pos':'neg'):''}">${evar!=null?fC(evar):'—'}</td>
+      <td class="${evarp!=null?(evar<=0?'pos':'neg'):''}">${evarp!=null?(evar<=0?'+':'')+evarp+'%':'—'}</td>
+      <td class="${r.done?(r.pA>=0?'pos':'neg'):''}">${r.done&&r.pA?fC(r.pA):'—'}</td>`;
+    vb.appendChild(tr);
+  });
+  const totVA=tRA-tRF;
+  const tf=document.createElement('tfoot');
+  const totEVar=tEA-tEF;
+  tf.innerHTML=`<tr><td><strong>YTD Total</strong></td><td>${fC(tRA)}</td><td>${fC(tRF)}</td>
+    <td class="${totVA>=0?'pos':'neg'}"><strong>${fC(totVA)}</strong></td>
+    <td class="${totVA>=0?'pos':'neg'}"><strong>${tRF?(totVA/Math.abs(tRF)*100).toFixed(1)+'%':'—'}</strong></td>
+    <td>${fC(tEA)}</td><td>${fC(tEF)}</td>
+    <td class="${totEVar<=0?'pos':'neg'}"><strong>${fC(totEVar)}</strong></td>
+    <td class="${totEVar<=0?'pos':'neg'}"><strong>${tEF?(totEVar/Math.abs(tEF)*100).toFixed(1)+'%':'—'}</strong></td>
+    <td class="${tPA>=0?'pos':'neg'}"><strong>${fC(tPA)}</strong></td></tr>`;
+  vt.appendChild(vb);vt.appendChild(tf);
+}
+
+// ─── Q1 TAB ───────────────────────────────────────────────────────
+function buildQ1(s26,s25){
+  const q1=s26.filter((r,i)=>i<3&&r.done); // Jan Feb Mar
+  const q1rev=q1.reduce((s,r)=>s+r.rA,0);
+  const q1exp=q1.reduce((s,r)=>s+r.eA,0);
+  const q1profit=q1.reduce((s,r)=>s+r.pA,0);
+  const totRF26full=(window._s26||[]).reduce((s,r)=>s+r.rF,0);
+  const q1target=totRF26full/4;
+  const q1sales=q1.reduce((s,r)=>s+r.sA,0);
+  const q1grants=q1.reduce((s,r)=>s+r.gA,0);
+  const q1var=q1rev-q1target;
+  const q1margin=q1rev>0?q1profit/q1rev*100:0;
+
+  // Hero cards
+  document.getElementById('q1_rev').textContent=fC(q1rev);
+  document.getElementById('q1_rev_sub').textContent=fPct(q1rev,q1target)+' of '+fC(q1target)+' Q1 target';
+  document.getElementById('q1_rev_badge').textContent=q1rev>=q1target?'✓ Above target':'Below target';
+  document.getElementById('q1_rev_badge').className='hero-badge '+(q1rev>=q1target?'hb-green':'hb-red');
+
+  document.getElementById('q1_profit').textContent=fC(q1profit);
+  document.getElementById('q1_profit').style.color=q1profit>=0?'var(--green)':'var(--coral)';
+  document.getElementById('q1_profit').style.color=q1profit>=0?'var(--green)':'var(--coral)';
+  document.getElementById('q1_margin_sub').textContent='Operating margin: '+q1margin.toFixed(1)+'%';
+  document.getElementById('q1_margin_badge').textContent=q1margin.toFixed(1)+'% margin';
+
+  document.getElementById('q1_exp').textContent=fC(Math.abs(q1exp));
+
+  document.getElementById('q1_var').textContent=fmt(q1var);
+  document.getElementById('q1_var').style.color=q1var>=0?'var(--green)':'var(--coral)';
+  document.getElementById('q1_var_sub').textContent='vs Q1 target of '+fC(q1target);
+  document.getElementById('q1_var_badge').textContent=(q1var>=0?'+':'')+fPct(q1var,q1target);
+  document.getElementById('q1_var_badge').className='hero-badge '+(q1var>=0?'hb-green':'hb-red');
+
+  // Monthly breakdown cards
+  const months=['Jan','Feb','Mar'];
+  const colors=['jan','feb','mar'];
+  const monthLabels=["January '26","February '26","March '26"];
+  const grid=document.getElementById('q1_months');grid.innerHTML='';
+  q1.forEach((r,i)=>{
+    const m=document.createElement('div');
+    m.className=`q1-month ${colors[i]}`;
+    const varV=r.rA-r.rF,varP=r.rF?(varV/Math.abs(r.rF)*100).toFixed(1):0;
+    m.innerHTML=`
+      <div class="q1-month-title">${monthLabels[i]}</div>
+      <div class="q1-stat"><div class="q1-stat-label">Revenue (A)</div><div class="q1-stat-val" style="color:var(--teal)">${fC(r.rA)}</div></div>
+      <div class="q1-stat"><div class="q1-stat-label">vs Forecast</div><div class="q1-stat-val" style="color:${varV>=0?'var(--green)':'var(--coral)'};font-size:14px">${(varV>=0?'+':'')+fC(varV)} (${(varV>=0?'+':'')+varP}%)</div></div>
+      <div class="q1-stat"><div class="q1-stat-label">Expenses (A)</div><div class="q1-stat-val" style="color:var(--coral);font-size:16px">${r.eA?fC(Math.abs(r.eA)):'—'}</div></div>
+      <div class="q1-stat"><div class="q1-stat-label">Op Profit (A)</div><div class="q1-stat-val" style="color:${r.pA>=0?'var(--green)':'var(--coral)'};font-size:16px">${r.pA?fC(r.pA):'—'}</div></div>
+      <div class="q1-stat"><div class="q1-stat-label">Sales</div><div class="q1-stat-val" style="font-size:14px;color:var(--text2)">${fC(r.sA)}${r.gA?' + '+fC(r.gA)+' grants':''}</div></div>`;
+    grid.appendChild(m);
+  });
+
+  // Q1 chart — clean grouped: Revenue bar, Expenses bar, Op Profit line
+  destroyChart('q1chart');
+  charts['q1chart']=new Chart(document.getElementById('q1chart'),{type:'bar',
+    data:{labels:monthLabels,datasets:[
+      {label:'Sales (A)',data:q1.map(r=>r.sA||null),backgroundColor:tA,stack:'rev',borderRadius:2,order:2},
+      {label:'Grants (A)',data:q1.map(r=>r.gA||null),backgroundColor:cyan,stack:'rev',borderRadius:2,order:2},
+      {label:'Expenses (A)',data:q1.map(r=>r.eA||null),backgroundColor:cA,stack:'exp',borderRadius:2,order:2},
+      {label:'Revenue Target',data:q1.map(r=>r.rF||null),type:'line',borderColor:amber,borderWidth:1.5,borderDash:[5,4],pointRadius:5,pointBackgroundColor:amber,fill:false,tension:0.1,order:1},
+      {label:'Op Profit (A)',data:q1.map(r=>r.pA),type:'line',
+       borderColor:green,borderWidth:2.5,pointRadius:7,
+       pointBackgroundColor:q1.map(r=>r.pA>=0?green:coral),
+       pointBorderColor:q1.map(r=>r.pA>=0?green:coral),
+       fill:false,tension:0.1,order:1,
+       segment:{borderColor:ctx=>q1[ctx.p1DataIndex]?.pA<0?coral:green}}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{boxWidth:10,padding:14,color:'#94a3b8',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
+        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+        y:{grid:{
+            color:ctx=>ctx.tick.value===0?'rgba(255,255,255,0.2)':'rgba(255,255,255,0.04)',
+            lineWidth:ctx=>ctx.tick.value===0?1.5:1
+          },ticks:{callback:v=>fN(v),color:'#64748b'}}
+      }
+    }});
+
+  // Revenue by type donut
+  destroyChart('q1bytype');
+  charts['q1bytype']=new Chart(document.getElementById('q1bytype'),{type:'doughnut',
+    data:{labels:['Sales','Grants'],datasets:[{data:[q1sales,q1grants],backgroundColor:[teal,'rgba(103,232,249,0.8)'],borderWidth:3,borderColor:'#161b27',hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,color:'#94a3b8',font:{size:11},usePointStyle:true}},tooltip:{callbacks:{label:c=>' '+c.label+': '+fC(c.parsed)}}}}});
+
+  // Pacing chart — Q1 vs Full Year
+  const totRF26=(window._s26||[]).reduce((s,r)=>s+r.rF,0);
+  destroyChart('q1pace');
+  charts['q1pace']=new Chart(document.getElementById('q1pace'),{type:'bar',
+    data:{labels:['Q1 Actual','Q1 Target','Full Year Target'],datasets:[{
+      label:'Revenue',
+      data:[q1rev,q1target,totRF26],
+      backgroundColor:[tA,aDim,'rgba(148,163,184,0.2)'],
+      borderColor:[teal,amber,'rgba(148,163,184,0.5)'],
+      borderWidth:1.5,borderRadius:6
+    }]},
+    options:{...bO(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fC(c.parsed.y)}}}}});
+}
+
+// ─── Q2 TAB ───────────────────────────────────────────────────────
+function buildQ2(s26arg,s25arg){
+  const s26=s26arg||window._s26||[];if(!s26.length)return;
+  const q2all=s26.slice(3,6);               // Apr=3 May=4 Jun=5
+  const q2=q2all.filter(r=>r.done);         // confirmed months only
+  const q2rev    =q2.reduce((s,r)=>s+r.rA,0);
+  const q2exp    =q2.reduce((s,r)=>s+r.eA,0);
+  const q2profit =q2.reduce((s,r)=>s+r.pA,0);
+  const q2sales  =q2.reduce((s,r)=>s+r.sA,0);
+  const q2grants =q2.reduce((s,r)=>s+r.gA,0);
+  const totRF26full=s26.reduce((s,r)=>s+r.rF,0);
+  const q2target =totRF26full/4;
+  const q2var    =q2rev-q2target;
+  const q2margin =q2rev>0?q2profit/q2rev*100:0;
+
+  // Hero cards
+  const el=id=>document.getElementById(id);
+  if(el('q2_rev')) el('q2_rev').textContent=q2.length?fC(q2rev):'In progress';
+  if(el('q2_rev_sub')) el('q2_rev_sub').textContent=q2.length?fPct(q2rev,q2target)+' of '+fC(q2target)+' Q2 target':'Apr–Jun not yet complete';
+  if(el('q2_rev_badge')){
+    el('q2_rev_badge').textContent=q2.length?(q2rev>=q2target?'✓ Above target':'Below target'):'Pending';
+    el('q2_rev_badge').className='hero-badge '+(q2.length?(q2rev>=q2target?'hb-green':'hb-red'):'hb-teal');
+  }
+  if(el('q2_profit')){
+    el('q2_profit').textContent=q2.length?fC(q2profit):'—';
+    el('q2_profit').style.color=q2profit>=0?'var(--green)':'var(--coral)';
+  }
+  if(el('q2_margin_sub')) el('q2_margin_sub').textContent=q2.length?'Operating margin: '+q2margin.toFixed(1)+'%':'Awaiting confirmed months';
+  if(el('q2_margin_badge')) el('q2_margin_badge').textContent=q2.length?q2margin.toFixed(1)+'% margin':'';
+  if(el('q2_exp')) el('q2_exp').textContent=q2.length?fC(Math.abs(q2exp)):'—';
+  if(el('q2_var')){
+    el('q2_var').textContent=q2.length?fmt(q2var):'—';
+    el('q2_var').style.color=q2var>=0?'var(--green)':'var(--coral)';
+  }
+  if(el('q2_var_sub')) el('q2_var_sub').textContent=q2.length?'vs Q2 target of '+fC(q2target):'Q2 target: '+fC(q2target);
+  if(el('q2_var_badge')){
+    el('q2_var_badge').textContent=q2.length?(q2var>=0?'+':'')+fPct(q2var,q2target):'';
+    el('q2_var_badge').className='hero-badge '+(q2.length?(q2var>=0?'hb-green':'hb-red'):'hb-teal');
+  }
+
+  // Monthly breakdown cards
+  const monthLabels=["April '26","May '26","June '26"];
+  const colors=['apr','may','jun'];
+  const grid=el('q2_months');if(grid) grid.innerHTML='';
+  q2all.forEach((r,i)=>{
+    const m=document.createElement('div');
+    m.className=`q1-month ${colors[i]}`;
+    if(!r.done){
+      m.innerHTML=`<div class="q1-month-title">${monthLabels[i]}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:8px;">Not yet confirmed</div>`;
+    } else {
+      const varV=r.rA-r.rF,varP=r.rF?(varV/Math.abs(r.rF)*100).toFixed(1):0;
+      m.innerHTML=`
+        <div class="q1-month-title">${monthLabels[i]}</div>
+        <div class="q1-stat"><div class="q1-stat-label">Revenue (A)</div><div class="q1-stat-val" style="color:var(--teal)">${fC(r.rA)}</div></div>
+        <div class="q1-stat"><div class="q1-stat-label">vs Forecast</div><div class="q1-stat-val" style="color:${varV>=0?'var(--green)':'var(--coral)'};font-size:14px">${(varV>=0?'+':'')+fC(varV)} (${(varV>=0?'+':'')+varP}%)</div></div>
+        <div class="q1-stat"><div class="q1-stat-label">Expenses (A)</div><div class="q1-stat-val" style="color:var(--coral);font-size:16px">${r.eA?fC(Math.abs(r.eA)):'—'}</div></div>
+        <div class="q1-stat"><div class="q1-stat-label">Op Profit (A)</div><div class="q1-stat-val" style="color:${r.pA>=0?'var(--green)':'var(--coral)'};font-size:16px">${r.pA?fC(r.pA):'—'}</div></div>
+        <div class="q1-stat"><div class="q1-stat-label">Sales</div><div class="q1-stat-val" style="font-size:14px;color:var(--text2)">${fC(r.sA)}${r.gA?' + '+fC(r.gA)+' grants':''}</div></div>`;
+    }
+    if(grid) grid.appendChild(m);
+  });
+
+  // Q2 chart — Revenue/Expenses bars + Op Profit line
+  // Use full q2all so future months show forecast bars
+  const chartMonths=q2all.length?q2all:[];
+  destroyChart('q2chart');
+  const q2cEl=document.getElementById('q2chart');if(!q2cEl)return;
+  charts['q2chart']=new Chart(q2cEl,{type:'bar',
+    data:{labels:monthLabels,datasets:[
+      {label:'Sales (A)',data:chartMonths.map(r=>r.done?(r.sA||null):null),backgroundColor:tA,stack:'rev',borderRadius:2,order:2},
+      {label:'Grants (A)',data:chartMonths.map(r=>r.done?(r.gA||null):null),backgroundColor:cyan,stack:'rev',borderRadius:2,order:2},
+      {label:'Expenses (A)',data:chartMonths.map(r=>r.done?(r.eA||null):null),backgroundColor:cA,stack:'exp',borderRadius:2,order:2},
+      {label:'Revenue Target',data:chartMonths.map(r=>r.rF||null),type:'line',borderColor:amber,borderWidth:1.5,borderDash:[5,4],pointRadius:5,pointBackgroundColor:amber,fill:false,tension:0.1,order:1},
+      {label:'Op Profit (A)',data:chartMonths.map(r=>r.done?r.pA:null),type:'line',
+       borderColor:green,borderWidth:2.5,pointRadius:7,
+       pointBackgroundColor:chartMonths.map(r=>r.done?(r.pA>=0?green:coral):green),
+       pointBorderColor:chartMonths.map(r=>r.done?(r.pA>=0?green:coral):green),
+       fill:false,tension:0.1,order:1,
+       segment:{borderColor:ctx=>chartMonths[ctx.p1DataIndex]?.pA<0?coral:green}}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{boxWidth:10,padding:14,color:'#94a3b8',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
+        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+        y:{grid:{
+            color:ctx=>ctx.tick.value===0?'rgba(255,255,255,0.2)':'rgba(255,255,255,0.04)',
+            lineWidth:ctx=>ctx.tick.value===0?1.5:1
+          },ticks:{callback:v=>fN(v),color:'#64748b'}}
+      }
+    }});
+
+  // Revenue by type donut (confirmed months only)
+  destroyChart('q2bytype');
+  const q2btEl=document.getElementById('q2bytype');
+  if(q2btEl){
+    charts['q2bytype']=new Chart(q2btEl,{type:'doughnut',
+      data:{labels:['Sales','Grants'],datasets:[{data:[q2sales,q2grants],backgroundColor:[teal,'rgba(103,232,249,0.8)'],borderWidth:3,borderColor:'#161b27',hoverOffset:6}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,color:'#94a3b8',font:{size:11},usePointStyle:true}},tooltip:{callbacks:{label:c=>' '+c.label+': '+fC(c.parsed)}}}}});
+  }
+
+  // Pacing chart — Q2 vs Full Year
+  const totRF26=s26.reduce((s,r)=>s+r.rF,0);
+  destroyChart('q2pace');
+  const q2pEl=document.getElementById('q2pace');
+  if(q2pEl){
+    charts['q2pace']=new Chart(q2pEl,{type:'bar',
+      data:{labels:['Q2 Actual','Q2 Target','Full Year Target'],datasets:[{
+        label:'Revenue',
+        data:[q2rev,q2target,totRF26],
+        backgroundColor:[tA,aDim,'rgba(148,163,184,0.2)'],
+        borderColor:[teal,amber,'rgba(148,163,184,0.5)'],
+        borderWidth:1.5,borderRadius:6
+      }]},
+      options:{...bO(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fC(c.parsed.y)}}}}});
+  }
+}
+function processCash(rows){
+  // Resolve column indices — case-insensitive + trimmed to handle live CSV variations
+  const hdr = rows[0] || [];
+  const _ci = (name) => {
+    const n = name.toLowerCase().trim();
+    return hdr.findIndex(h => h && h.toString().toLowerCase().trim() === n);
+  };
+
+  // Find cOF2 column with multiple fallback strategies
+  const _cOF2 = (function(){
+    var idx = -1;
+    idx = hdr.findIndex(function(h){return h&&h.toString().toLowerCase().trim()==='cash out - (f) base - no tax no loans';});
+    if(idx<0) idx = hdr.findIndex(function(h){return h&&h.toString().toLowerCase().indexOf('(f) base')>-1;});
+    if(idx<0) idx = hdr.findIndex(function(h){return h&&h.toString().toLowerCase().indexOf('no tax no loans')>-1;});
+    return idx;
+  }());
+
+  const COL = {
+    cIF  : _ci('Cash in (F)'),
+    cIA  : _ci('Cash In (A) (op)'),
+    cOA  : _ci('Cash Out (A) (Op+fin)'),
+    cOF2 : _cOF2,
+    balA : _ci('Cash Balance (end of period) (A) op+fin'),
+    balF2: _ci('Cash Balance (end of period) (F2) (incl tax no loans)'),
+    balF3: _ci('Cash Balance (end of period) (F3) (incl tax and loans)'),
+    burn : _ci('Burn 3M Trailing Avg'),
+    rwyT : _ci('Cash Runway (no loan repmt)') > -1 ? _ci('Cash Runway (no loan repmt)') : _ci('Cash Runway'),
+    rwyU : _ci('Cash Runway (incl loan repaymt)') > -1 ? _ci('Cash Runway (incl loan repaymt)') : _ci('Cash Runway.1'),
+  };
+
+  // cOF2 fallback to hardcoded index 10 (col K) if name not found
+
+  // Use found indices; fallbacks based on live COL map observed: balA=15, balF2=16, balF3=17, rwyT=20, rwyU=21
+  const LIVE_FB = {cIF:5,cIA:6,cOA:8,cOF2:10,balA:15,balF2:16,balF3:17,burn:17,rwyT:20,rwyU:21};
+  const col = (key) => COL[key] > -1 ? COL[key] : LIVE_FB[key];
+
+  const cash=[];
+  for(let i=1;i<rows.length;i++){
+    const r=rows[i];if(!r[0]||!r[0].trim())continue;
+    const yr2=parseInt(r[2]);if(yr2!==2026)continue;
+    cash.push({
+      date:r[0].trim(),
+      cIF:    pv(r[col('cIF')]),
+      cIA:    pv(r[col('cIA')]),
+      cOA_op: pv(r[col('cOA')]),
+      cOutF2: pv(r[col('cOF2')]),  // col K — base cash out, no tax no loans
+      balA:   pv(r[col('balA')]),
+      balF2:  pv(r[col('balF2')]),
+      balF3:  pv(r[col('balF3')]),
+      burn3m: pv(r[col('burn')]),
+      runwayT:pv(r[col('rwyT')]),  // col U no loans
+      runwayU:pv(r[col('rwyU')])   // col V incl loans
+    });
+  }
+  if(!cash.length)return;
+
+  const actualMonths=cash.filter(c=>c.cIA!==0);
+  const actualCount=actualMonths.length;
+  const latestActual=actualMonths.length?actualMonths[actualMonths.length-1]:cash[0];
+
+  // cm_banks, cm_safe, cm_projects, cm_loans, cm_taxes set by processDB1 (live)
+  // cm_invoices set by processInvoices (live from invoice tracker)
+  // Runway card updated by updateRunwayCard() after all data loaded
+
+  const ytdCashIn=cash.reduce((s,c)=>s+(c.cIA||0),0);
+  const ytdCashOut=cash.filter((_,i)=>i<actualCount).reduce((s,c)=>s+(c.cOA_op||0),0);
+  const sinceJan=cash.slice(1).reduce((s,c)=>s+(c.cIA||0),0);
+  document.getElementById('cm_ytd_in').textContent=fC(ytdCashIn);
+  document.getElementById('cm_ytd_out').textContent=fC(ytdCashOut);
+  const netYTD = ytdCashIn + ytdCashOut;
+  const netYTDel = document.getElementById('cm_net_ytd');
+  if(netYTDel){
+    netYTDel.textContent = fC(netYTD);
+    netYTDel.className = 'cmv '+(netYTD >= 0 ? 't' : 'r');
+  }
+  window._netYTD = netYTD;
+
+  window._cash=cash;window._actualCount=actualCount;window._latestActual=latestActual;
+  window._ytdCashIn=ytdCashIn;window._ytdCashOut=ytdCashOut;
+  buildCashChart();
+  // buildScenChart called at end of loadAllData
+
+  // Chart 1: Actual — Cash In/Out bars + Balance line on right axis
+  const cInData   = cash.map((c,i)=>i<actualCount?(c.cIA||null):null);
+  const cOutData  = cash.map((c,i)=>i<actualCount?(c.cOA_op||null):null);
+  const balAData  = cash.map((c,i)=>i<actualCount?(c.balA||null):null);
+  const scYtdIn   = document.getElementById('sc_ytd_in');
+  const scYtdOut  = document.getElementById('sc_ytd_out');
+  const scNetCF   = document.getElementById('sc_net_cf');
+  const scNetWrap = document.getElementById('sc_net_cf_wrap');
+  const netCF     = ytdCashIn + ytdCashOut; // ytdCashOut is negative
+  if(scYtdIn)  scYtdIn.textContent  = fC(ytdCashIn);
+  if(scYtdOut) scYtdOut.textContent = fC(ytdCashOut);
+  if(scNetCF){
+    scNetCF.textContent = fC(netCF);
+    scNetCF.className   = 'sv '+(netCF>=0?'g':'r');
+  }
+  if(scNetWrap) scNetWrap.className = 'sc '+(netCF>=0?'g':'r');
+  destroyChart('cInOut');
+  charts['cInOut']=new Chart(document.getElementById('cInOut'),{type:'bar',
+    data:{labels:L26.slice(0,cash.length),datasets:[
+      {label:'Cash In (A)', data:cInData,  backgroundColor:tA, borderRadius:3, order:2, yAxisID:'y', stack:'s'},
+      {label:'Cash Out (A)',data:cOutData, backgroundColor:cA, borderRadius:3, order:2, yAxisID:'y', stack:'s'},
+      {label:'Cash Balance (A)',data:balAData,type:'line',
+       borderColor:green,borderWidth:2.5,
+       pointRadius:5,pointBackgroundColor:balAData.map(v=>v!=null?(v<0?coral:green):green),
+       fill:false,tension:0.3,order:1,yAxisID:'y2',
+       segment:{borderColor:ctx=>balAData[ctx.p1DataIndex]<0?coral:green}}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{boxWidth:10,padding:12,color:'#94a3b8',font:{size:11},usePointStyle:true}},
+        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}},
+      scales:{
+        x:{stacked:true,grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+        y:{stacked:true,grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>fN(v),color:'#64748b'},
+           title:{display:true,text:'Cash Flow ($)',color:'#64748b',font:{size:10}}},
+        y2:{position:'right',grid:{drawOnChartArea:false},
+            ticks:{callback:v=>fN(v),color:'#2ECC8F'},
+            title:{display:true,text:'Balance ($)',color:'#2ECC8F',font:{size:10}}}
+      }
+    }});
+
+  // Runway — two scenarios: T=no loans, U=incl loans
+  // Runway — single chart with toggle
+  const latestT=cash.filter(c=>c.runwayT!==0);
+  const latestU=cash.filter(c=>c.runwayU!==0);
+  window._runwayT=latestT.length?latestT[latestT.length-1].runwayT:0;
+  window._runwayU=latestU.length?latestU[latestU.length-1].runwayU:0;
+  updateRunwayCard();
+
+  function buildRunwayChart(){
+    const noLoan=(document.getElementById('rwyChartTog')?.value||'noloan')==='noloan';
+    const rwyData=cash.map(c=>noLoan?(c.runwayT||null):(c.runwayU||null));
+    const curVal=noLoan?window._runwayT:window._runwayU;
+    const scV=document.getElementById('sc_rwy_val');
+    const scL=document.getElementById('sc_rwy_label');
+    const scW=document.getElementById('sc_rwy_wrap');
+    if(scV){scV.textContent=curVal?curVal.toFixed(1)+' mo':'—';scV.style.color=curVal<0?'var(--coral)':curVal<2?'var(--amber)':'var(--teal)';}
+    if(scL)scL.textContent=noLoan?'No Loan Repayment':'Incl Loan Repayment';
+    if(scW){scW.style.borderColor=curVal<0?'rgba(255,107,107,.5)':curVal<2?'rgba(245,166,35,.5)':'rgba(15,184,184,.5)';scW.style.background=curVal<0?'var(--cDim)':curVal<2?'var(--aDim)':'var(--tDim)';}
+    destroyChart('rwy');
+    charts['rwy']=new Chart(document.getElementById('rwy'),{type:'bar',
+      data:{labels:L26.slice(0,cash.length),datasets:[{
+        label:noLoan?'No Loan Repayment':'Incl Loan Repayment',
+        data:rwyData,
+        backgroundColor:rwyData.map(v=>v==null?tDim:v<0?cDim:v<2?aDim:tDim),
+        borderColor:rwyData.map(v=>v==null?teal:v<0?coral:v<2?amber:teal),
+        borderWidth:1.5,borderRadius:4
+      }]},
+      options:{...bO(),
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Runway: '+c.parsed.y.toFixed(1)+' months'}}},
+        scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+          y:{grid:{color:ctx=>ctx.tick.value===0?'rgba(255,255,255,0.3)':'rgba(255,255,255,0.04)',lineWidth:ctx=>ctx.tick.value===0?1.5:1},
+             ticks:{callback:v=>v.toFixed(1)+'m',color:'#64748b'}}}
+      }
+    });
+  }
+  buildRunwayChart();
+}
+
+function tog(){return(document.getElementById('cashTog')?.value||'noloan')==='noloan';}
+function buildCashChart(){
+  // cbal chart removed — replaced by scenario builder
+  buildScenChart();
+}
+
+function updateCashChart(){buildCashChart();buildScenChart();}
+
+function buildScenChart(){
+  const cash=window._cash||[];if(!cash.length)return;
+  const actualCount = window._actualCount||0;
+  const oblRate_sel = parseFloat(document.getElementById('scen_obligations')?.value??1);
+  const noLoan      = oblRate_sel === 0; // 0% repayment = no loans = use F2; any >0 = use F3 base
+  // Update amount labels from live data
+  const pH=window._pipeHigh||0, pM=window._pipeMed||0;
+  const loanAmt=Math.abs(window._db1Loans||0);
+  const taxAmtLbl=Math.abs(window._db1Taxes||0);
+  const payBase=(window._payrollMonthly||[]).reduce((s,v)=>s+v,0)||243000;
+  const el_p=document.getElementById('scen_pipe_amt');
+  const el_l=document.getElementById('scen_loan_amt');
+  const el_t=document.getElementById('scen_tax_amt');
+  const el_py=document.getElementById('scen_payroll_amt');
+  if(el_p) el_p.textContent='H: '+fC(pH)+' · M: '+fC(pM);
+  if(el_l) el_l.textContent='Outstanding: '+fC(loanAmt);
+  if(el_t) el_t.textContent='Outstanding: '+fC(taxAmtLbl);
+  if(el_py) el_py.textContent='Monthly avg: '+fC(Math.round(payBase/12));
+  const pipeRate    = parseFloat(document.getElementById('scen_pipe')?.value||1);
+  const oblRate     = oblRate_sel; // same as oblRate_sel above
+  const taxRate     = parseFloat(document.getElementById('scen_tax')?.value??1);
+  const taxLiability= Math.abs(window._db1Taxes||0); // DB1 O12
+  // Tax repayment starts June (index 5), spreads over Jun-Dec = 7 months
+  const TAX_START   = 5; // June = index 5
+  const taxMonths   = Math.max(1, 12 - TAX_START); // 7 months Jun-Dec
+  const fcstLeft    = Math.max(1, cash.slice(actualCount).length); // remaining forecast months
+  const payrollCut  = parseFloat(document.getElementById('scen_payroll')?.value||0);
+
+  // Pipeline: probability-weighted, CCC-adjusted (no cash before Jun)
+  // Pipeline: 100% face value (no probability weighting) — slider = % of full amount
+  // CCC: current month + 4 → cash starts arriving in August (month index 7)
+  // Remaining months after August split equally for both High and Medium
+  const pipeHigh = window._pipeHigh || 0;
+  const pipeMed  = window._pipeMed  || 0;
+  const cccStart = 7; // August = index 7 (0=Jan)
+  const highMonths = 12 - cccStart;          // Aug through Dec = 5 months
+  const medMonths  = 12 - cccStart;          // same spread
+  const highPerMo  = pipeHigh / highMonths;
+  const medPerMo   = pipeMed  / medMonths;
+  const highPM_base = Array.from({length:12},(_,i)=>i>=cccStart?highPerMo:0);
+  const medPM_base  = Array.from({length:12},(_,i)=>i>=cccStart?medPerMo:0);
+  const pipePM_base = highPM_base.map((v,i)=>v+medPM_base[i]);
+
+  // Monthly payroll from CF_f sheet (live per month)
+  const PAYROLL_MONTHLY = window._payrollMonthly || [];
+
+  // Build scenario month by month
+  // Starting balance: use last FULLY CONFIRMED month's closing balance
+  // If current month has partial actuals (cIA > 0 but < forecast), still use previous month
+  // actualCount = 4 (Jan-Apr confirmed) → startBal = April closing balance
+  // Starting balance = last FULLY CLOSED month's actual balance
+  // current month (actualCount-1) is partial — use the month before it
+  const lastClosedIdx = Math.max(0, actualCount - 2);
+  const lastClosed    = cash[lastClosedIdx] || cash[0];
+  const startBal      = lastClosed?.balA || lastClosed?.balF2 || 0;
+  const scenBal     = [];
+  const scenCashIn  = [];  // for stacked bars
+  const scenRevIn   = [];  // base revenue in (F)
+  const scenPipeIn  = [];  // pipeline combined (for balance calc)
+  const scenHighIn  = [];  // High pipeline (coral)
+  const scenMedIn   = [];  // Medium pipeline (amber)
+  const scenCashOut = [];  // total outflows
+  let runBal = startBal;
+
+  const currentMonthIdx = actualCount - 1; // last month with actual data (may be partial)
+  // Hoist loanMonthly to function scope (used by both forEach loops)
+  const loanMonthly = fcstLeft > 0 ? (Math.abs(window._db1Loans||0) / fcstLeft) : 0;
+
+  cash.forEach((c,i)=>{
+    if(i < actualCount){
+      scenBal.push(c.balA||c.balF2);
+      // Current month: show actual values (solid bars handled by chart opacity)
+      scenRevIn.push(c.cIA||null);
+      scenPipeIn.push(null);
+      scenHighIn.push(null);
+      scenMedIn.push(null);
+      scenCashOut.push(c.cOA_op||null);
+      runBal = c.balA || c.balF2 || runBal;
+    } else {
+      const isJunePlus   = i >= 5; // June (index 5) onwards = scenarios active
+      const baseIn       = c.cIF || 0;
+      const pipelineIn   = isJunePlus ? (pipePM_base[i]||0) * pipeRate : 0;
+      const pipeHighIn   = isJunePlus ? (highPM_base[i]||0) * pipeRate : 0;
+      const pipeMedIn    = isJunePlus ? (medPM_base[i]||0)  * pipeRate : 0;
+      const baseOut      = c.cOutF2||0;  // F2 = pure ops, no tax, no loans
+      // All scenario adjustments apply from June (index 5) onwards only
+      // May (index 4) uses base forecast only
+      const loanExtra    = isJunePlus ? -(loanMonthly * oblRate_sel) : 0; // negative = outflow
+      const monthPayroll = PAYROLL_MONTHLY[i] || 17595;
+      const payrollSave  = isJunePlus ? monthPayroll * payrollCut : 0;
+      // Workforce cost:
+      // Base = CF_f row 23 monthly value (without pipeline)
+      // Variable = 20% of pipeline realized this month
+      // Both are outflows (negative)
+      // Workforce variable cost: 20% of pipeline realised (June+ only)
+      // Note: workforce base is already included in F2 (cOutF2)
+      const workforceExtra = isJunePlus ? -(pipelineIn * 0.20) : 0;
+      const taxThisMonth   = isJunePlus ? (taxLiability * taxRate / taxMonths) : 0;
+      const cashOut        = baseOut + loanExtra + payrollSave - taxThisMonth + workforceExtra;
+      runBal = runBal + baseIn + pipelineIn + cashOut;
+      
+      scenBal.push(runBal);
+      scenRevIn.push(baseIn||null);
+      scenPipeIn.push(pipelineIn||null);
+      scenHighIn.push(pipeHighIn||null);
+      scenMedIn.push(pipeMedIn||null);
+      scenCashOut.push(cashOut||null);  // cashOut is negative
+    }
+  });
+
+  // Scorecards
+  const negIdx = scenBal.findIndex((v,i)=>i>=actualCount&&v<0);
+  const scNeg  = document.getElementById('scen_neg');
+  const scDec  = document.getElementById('scen_dec');
+  const decVal = scenBal[scenBal.length-1];
+  if(scNeg){scNeg.textContent=negIdx>=0?cash[negIdx].date:'None ✓';scNeg.className='sv '+(negIdx>=0?'r':'g');}
+  if(scDec){scDec.textContent=fC(decVal);scDec.className='sv '+(decVal<0?'r':'g');}
+  // Also update main forecast scorecards (sc_neg / sc_dec)
+  const mainNeg=document.getElementById('sc_neg');
+  const mainDec=document.getElementById('sc_dec');
+  if(mainNeg){mainNeg.textContent=negIdx>=0?cash[negIdx].date:'None ✓';mainNeg.className='sv '+(negIdx>=0?'r':'g');}
+  if(mainDec){mainDec.textContent=fC(decVal);mainDec.className='sv '+(decVal<0?'r':'g');}
+
+  const L26_sc=["Jan '26","Feb '26","Mar '26","Apr '26","May '26","Jun '26","Jul '26","Aug '26","Sep '26","Oct '26","Nov '26","Dec '26"].slice(0,cash.length);
+  const actualScen  = scenBal.map((v,i)=>i<=actualCount?v:null);
+  const forecastScen= scenBal.map((v,i)=>i>=actualCount-1?v:null);
+  // Faded forecast for current month (index actualCount-1)
+  const curIdx = actualCount - 1;
+  const fcstOverlayIn  = cash.map((c,i)=>i===curIdx?(c.cIF||null):null);
+  const fcstOverlayOut = cash.map((c,i)=>i===curIdx?(c.cOutF2||null):null);
+  const fcstOverlayBal = cash.map((c,i)=>i===curIdx?(c.balF2||null):null);
+  // Current month: faded forecast overlays (shown alongside actual)
+  const currFcstIn  = cash.map((c,i)=>i===currentMonthIdx?(c.cIF||null):null);
+  const currFcstOut = cash.map((c,i)=>i===currentMonthIdx?((c.cOutF2||null)):null);
+  const currFcstBal = cash.map((c,i)=>i===currentMonthIdx?(c.balF2||null):null);
+
+  destroyChart('cbal_scen');
+  const el=document.getElementById('cbal_scen');if(!el)return;
+  charts['cbal_scen']=new Chart(el,{type:'bar',
+    data:{labels:L26_sc,datasets:[
+      // Stacked bars — cash in (revenue)
+      {label:'Cash In (A)',data:scenRevIn.map((v,i)=>i<actualCount?v:null),
+       backgroundColor:teal,borderColor:teal,borderWidth:0,
+       borderRadius:2,order:2,yAxisID:'y',stack:'s'},
+    {label:'Cash In (F)',data:scenRevIn.map((v,i)=>i>=actualCount?v:null),
+       backgroundColor:'rgba(15,184,184,0.3)',borderColor:'rgba(15,184,184,0.5)',borderWidth:1,
+       borderRadius:2,order:2,yAxisID:'y',stack:'s'},
+    {label:'Cash In (F) — cur mo',data:currFcstIn,
+       backgroundColor:'rgba(15,184,184,0.15)',borderColor:'rgba(15,184,184,0.3)',borderWidth:1,
+       borderRadius:2,order:3,yAxisID:'y',stack:'sf'},
+    {label:'Cash Out (F) — cur mo',data:currFcstOut,
+       backgroundColor:'rgba(255,107,107,0.15)',borderColor:'rgba(255,107,107,0.3)',borderWidth:1,
+       borderRadius:2,order:3,yAxisID:'y',stack:'sf'},
+      // Stacked bars — High pipeline (blue) and Medium pipeline (amber)
+      {label:'Pipeline — High',data:scenHighIn,
+       backgroundColor:'rgba(99,179,237,0.6)',
+       borderColor:'rgba(99,179,237,0.85)',borderWidth:1,
+       borderRadius:2,order:2,yAxisID:'y',stack:'s'},
+      {label:'Pipeline — Medium',data:scenMedIn,
+       backgroundColor:'rgba(63,131,248,0.5)',
+       borderColor:'rgba(63,131,248,0.75)',borderWidth:1,
+       borderRadius:2,order:2,yAxisID:'y',stack:'s'},
+      // Stacked bars — cash out (negative, stacked below zero)
+      {label:'Cash Out (A)',data:scenCashOut,
+       backgroundColor:cash.map((_,i)=>i<actualCount?cA:'rgba(255,107,107,0.28)'),
+       borderRadius:2,order:2,yAxisID:'y',stack:'s'},
+      // Balance line — actual segment
+      {label:'Balance (Actual)',data:actualScen,type:'line',
+       borderColor:green,borderWidth:2.5,
+       pointRadius:ctx=>ctx.dataIndex<actualCount?4:0,
+       pointBackgroundColor:actualScen.map(v=>v!=null?(v<0?coral:green):green),
+       fill:false,tension:0.3,order:1,yAxisID:'y2',
+       segment:{borderColor:ctx=>actualScen[ctx.p1DataIndex]<0?coral:green}},
+      // Balance line — forecast segment
+      {label:'Balance (Forecast — current mo)',data:currFcstBal,
+       type:'scatter',pointRadius:6,pointBackgroundColor:'rgba(15,184,184,0.3)',
+       pointBorderColor:'rgba(15,184,184,0.5)',pointBorderWidth:1,
+       showLine:false,order:0,yAxisID:'y2'},
+    {label:'Balance — Forecast (current mo)',data:fcstOverlayBal,type:'line',
+     borderColor:'rgba(15,184,184,0.35)',borderWidth:1,borderDash:[4,4],
+     pointRadius:4,pointBackgroundColor:'rgba(15,184,184,0.35)',
+     fill:false,tension:0.3,order:0,yAxisID:'y2'},
+    {label:'Balance (Scenario)',data:forecastScen,type:'line',
+       borderColor:'rgba(46,204,143,0.7)',borderWidth:2,borderDash:[6,4],
+       pointRadius:ctx=>ctx.dataIndex>=actualCount?3:0,
+       pointBackgroundColor:forecastScen.map(v=>v!=null?(v<0?coral:'rgba(46,204,143,0.7)'):'transparent'),
+       fill:false,tension:0.3,order:1,yAxisID:'y2',
+       segment:{borderColor:ctx=>forecastScen[ctx.p1DataIndex]<0?coral:'rgba(46,204,143,0.7)'}}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{display:true,position:'top',labels:{boxWidth:10,padding:10,color:'#94a3b8',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
+        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)+(c.parsed.y<0&&c.dataset.label.includes('Balance')?' ⚠':'')}}
+      },
+      scales:{
+        x:{stacked:true,grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+        y:{stacked:true,grid:{color:'rgba(255,255,255,0.04)'},
+           ticks:{callback:v=>fN(v),color:'#64748b'},
+           title:{display:true,text:'Cash Flow ($)',color:'#64748b',font:{size:10}}},
+        y2:{position:'right',grid:{drawOnChartArea:false,
+              color:ctx=>ctx.tick.value===0?'rgba(46,204,143,0.3)':'transparent',
+              lineWidth:ctx=>ctx.tick.value===0?1:0},
+            ticks:{callback:v=>fN(v),color:green},
+            title:{display:true,text:'Balance ($)',color:green,font:{size:10}}}
+      }
+    }});
+  // Scenario detail table
+  const t_body=document.getElementById('scen_tbody');
+  const t_foot=document.getElementById('scen_tfoot');
+  const t_L26=["Jan '26","Feb '26","Mar '26","Apr '26","May '26","Jun '26","Jul '26","Aug '26","Sep '26","Oct '26","Nov '26","Dec '26"];
+  if(t_body){
+    t_body.innerHTML='';
+    var tRI=0,tH=0,tM=0,tO=0,tTax=0,tLoan=0,tPayroll=0;
+    scenBal.forEach(function(bv,i){
+      if(i>=cash.length)return;
+      var ia=i<actualCount;
+      var ri=scenRevIn[i]||0,hi=scenHighIn[i]||0,mi=scenMedIn[i]||0;
+      var ti=ri+hi+mi,co=scenCashOut[i]||0,nt=ti+co;
+      // Break out cash out components for table display
+      var c_cash=cash[i]||{};
+      var isJune   = i >= 5; // June+ for scenario adjustments
+      var baseOutV = ia ? (c_cash.cOA_op||0) : -(c_cash.cOutF2||0);
+      var loanV    = ia ? 0 : -(isJune ? loanMonthly * oblRate_sel : 0);
+      var taxV     = ia ? 0 : -(isJune ? (taxLiability * taxRate / taxMonths) : 0);
+      var payV     = ia ? 0 :  (isJune ? (PAYROLL_MONTHLY[i]||0) * payrollCut : 0);
+      tRI+=ri;tH+=hi;tM+=mi;tO+=co;tTax+=taxV||0;tLoan+=loanV||0;tPayroll+=payV||0;
+      var tr=document.createElement('tr');
+      var td=function(v,cls,sty){return '<td'+(cls?' class="'+cls+'"':'')+(sty?' style="'+sty+'"':'')+'>'+v+'</td>';};
+      tr.innerHTML=td(t_L26[i]||i,'','text-align:left;font-family:var(--font)')
+        +td(ia?'ACTUAL':'FORECAST','','font-size:10px;color:'+(ia?'var(--teal)':'var(--amber)'))
+        +td(fC(ri))
+        +td(hi?fC(hi):'—','','color:var(--coral)')
+        +td(mi?fC(mi):'—','','color:var(--amber)')
+        +td(fC(ti),'','font-weight:600')
+        +td(ia?fC(c_cash.cOA_op||0):fC(-baseOutV),'neg')
+        +td(loanV?'-'+fC(Math.abs(loanV)):'—','','color:var(--coral)')
+        +td(taxV?'-'+fC(Math.abs(taxV)):'—','','color:var(--coral)')
+        +td(payV?fC(payV):'—','pos')
+        +td(fC(co),'neg')
+        +td(fC(nt),nt>=0?'pos':'neg')
+        +td(fC(bv),bv<0?'neg':'pos','font-weight:700');
+      t_body.appendChild(tr);
+    });
+    if(t_foot){
+      var fb=scenBal[scenBal.length-1];
+      // Accumulate tax/loan/payroll totals
+      t_foot.innerHTML='<tr><td style="text-align:left"><strong>Total / Dec</strong></td><td></td>'
+        +'<td>'+fC(tRI)+'</td><td style="color:var(--coral)">'+fC(tH)+'</td>'
+        +'<td style="color:var(--amber)">'+fC(tM)+'</td>'
+        +'<td><strong>'+fC(tRI+tH+tM)+'</strong></td>'
+        +'<td class="neg">'+fC(tO)+'</td>'
+        +'<td style="color:var(--coral)">'+fC(tTax)+'</td>'
+        +'<td style="color:var(--coral)">'+fC(tLoan)+'</td>'
+        +'<td class="pos">'+fC(tPayroll)+'</td>'
+        +'<td class="neg">'+fC(tO)+'</td>'
+        +'<td class="'+(tRI+tH+tM+tO>=0?'pos':'neg')+'"><strong>'+fC(tRI+tH+tM+tO)+'</strong></td>'
+        +'<td class="'+(fb<0?'neg':'pos')+'"><strong>'+fC(fb)+'</strong></td></tr>';
+    }
+  }
+}
+
+function buildDSO(){
+  // ── Static data from invoice tracker analysis
+  const months = ["Jan '25","Feb '25","Mar '25","Apr '25","Jun '25","Jul '25","Aug '25","Sep '25","Oct '25","Nov '25","Dec '25","Jan '26","Feb '26","Mar '26","Apr '26"];
+  // DSO — live from invoice tracker (calculated in processInvoices)
+  const dsoVals  = window._dsoVals   || [25,50,30,60,31,46,76,61,0,43,130,22,34,37,18];
+  const dsoMonths= window._dsoMonths || ["Jan'25","Feb'25","Mar'25","Apr'25","Jun'25","Jul'25","Aug'25","Sep'25","Oct'25","Nov'25","Dec'25","Jan'26","Feb'26","Mar'26","Apr'26"];
+  const dsoAvg   = window._dsoAvg    || 49;
+  const dsoMed   = window._dsoMedian || 31;
+  // Collections from live cash data
+  const _cashLive = window._cash || [];
+  const collected = _cashLive.map(c=>c.cIA||0).filter(v=>v>0);
+
+  // Update DSO scorecards
+  const dsoAvgEl=document.getElementById('dso_avg');
+  const dsoMedEl=document.getElementById('dso_med');
+  if(dsoAvgEl) dsoAvgEl.textContent=dsoAvg+' days';
+  if(dsoMedEl) dsoMedEl.textContent=dsoMed+' days';
+
+  // Update DSO hero cards
+  if(dsoVals.length){
+    const avg=Math.round(dsoVals.reduce((s,v)=>s+v,0)/dsoVals.length);
+    const sorted=[...dsoVals].sort((a,b)=>a-b);
+    const med=sorted[Math.floor(sorted.length/2)];
+    const el1=document.getElementById('dso_avg');if(el1)el1.textContent=avg+'d';
+    const el2=document.getElementById('dso_med');if(el2)el2.textContent=med+'d';
+    const el3=document.getElementById('dso_avg_sc');if(el3)el3.textContent=avg+'d';
+  }
+  // DSO trend — live data
+  destroyChart('dso_trend');
+  charts['dso_trend']=new Chart(document.getElementById('dso_trend'),{type:'line',
+    data:{labels:dsoMonths,datasets:[
+      {label:'DSO (days)',data:dsoVals,borderColor:amber,borderWidth:2.5,pointRadius:5,
+       pointBackgroundColor:dsoVals.map(v=>v>60?coral:v>30?amber:green),
+       pointBorderColor:dsoVals.map(v=>v>60?coral:v>30?amber:green),
+       fill:true,backgroundColor:'rgba(245,166,35,0.06)',tension:0.3},
+      {label:'30-day target',data:months.map(()=>30),borderColor:'rgba(46,204,143,0.5)',
+       borderWidth:1.5,borderDash:[5,4],pointRadius:0,fill:false}
+    ]},
+    options:{...bO(),plugins:{...bO().plugins,
+      tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.parsed.y+(c.dataset.label==='DSO (days)'?' days':'')}}}
+    ,scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b',maxRotation:45}},
+      y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>v+'d',color:'#64748b'}}}}});
+
+  // Invoiced vs Collected
+  const s26=window._s26||[];
+  const inv2026=s26.map(r=>r.rA||0);
+  const col2026=(window._cash||[]).map(c=>c.cIA||0);
+  const L26short=["Jan '26","Feb '26","Mar '26","Apr '26","May '26","Jun '26","Jul '26","Aug '26","Sep '26","Oct '26","Nov '26","Dec '26"];
+  destroyChart('inv_vs_col');
+  charts['inv_vs_col']=new Chart(document.getElementById('inv_vs_col'),{type:'bar',
+    data:{labels:L26short,datasets:[
+      {label:'Revenue Invoiced (A)',data:inv2026.map(v=>v||null),backgroundColor:tA,borderRadius:3,order:2},
+      {label:'Cash Collected (A)',data:col2026.map(v=>v||null),backgroundColor:'rgba(46,204,143,0.6)',borderRadius:3,order:2}
+    ]},options:{...bO(),plugins:{...bO().plugins,tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}}}});
+
+  // Collections data
+  // Pull live from Google Sheet (window._cash populated by processCash)
+  const _cashData = window._cash || [];
+  window._colActual = _cashData.map(c => c.cIA || 0);
+  window._colFcstNP = _cashData.map(c => c.cIF || 0);
+  window._colL26_c  = ["Jan '26","Feb '26","Mar '26","Apr '26","May '26","Jun '26","Jul '26","Aug '26","Sep '26","Oct '26","Nov '26","Dec '26"];
+  const colActual = window._colActual;
+  const colFcstNP = window._colFcstNP;
+  const colL26_c  = window._colL26_c;
+  // Pipeline by priority spread across months (High Jun-Aug, Medium Jul-Nov)
+  const HIGH_TOTAL = window._pipeHigh || 0;
+  const MED_TOTAL  = window._pipeMed  || 0;
+  const colHighPM  = [0,0,0,0,0,HIGH_TOTAL/3,HIGH_TOTAL/3,HIGH_TOTAL/3,0,0,0,0];
+  const colMedPM   = [0,0,0,0,0,0,MED_TOTAL/5,MED_TOTAL/5,MED_TOTAL/5,MED_TOTAL/5,MED_TOTAL/5,0];
+
+  // Update scorecards
+  const ytdCollected  = colActual.reduce((s,v)=>s+v,0);
+  const invOutstanding= window._invoicesOutstanding || 0; // from processInvoices (Status=Invoiced, col U)
+  const notInvoiced   = window._notInvoiced || 0; // live from processInvoices
+  const pipelineHM    = HIGH_TOTAL + MED_TOTAL;
+  const totalFcst     = invOutstanding + notInvoiced + pipelineHM;
+  const c_ytd  = document.getElementById('col_ytd');
+  const c_inv  = document.getElementById('col_inv_out');
+  const c_ni   = document.getElementById('col_not_inv');
+  const c_fnp  = document.getElementById('col_fcst_np');
+  const c_fp   = document.getElementById('col_fcst_p');
+  const fullYrFcst = _cashData.reduce((s,c)=>s+(c.cIF||0), 0);
+  if(c_ytd)  c_ytd.textContent  = fC(ytdCollected);
+  if(c_inv)  c_inv.textContent  = fC(invOutstanding);
+  if(c_ni)   c_ni.textContent   = fC(window._notInvoiced||0);
+  if(c_fnp)  c_fnp.textContent  = fC(fullYrFcst);
+  if(c_fp)   c_fp.textContent   = fC(fullYrFcst + HIGH_TOTAL + MED_TOTAL);
+  // Also update cm_invoices in cash flow tab
+  const cfInvEl = document.getElementById('cm_invoices');
+  if(cfInvEl) cfInvEl.textContent = fC(invOutstanding);
+
+  buildColChart(); // defined at top level below
+  // patch toggle to rebuild chart
+  const colTogEl=document.getElementById('colFcstTog');
+  if(colTogEl) colTogEl.onchange=buildColChart;
+  buildColChart();
+
+  // Invoice gap — invoiced minus collected
+  const gap2026=inv2026.map((v,i)=>v-(col2026[i]||0));
+  destroyChart('inv_gap');
+  charts['inv_gap']=new Chart(document.getElementById('inv_gap'),{type:'bar',
+    data:{labels:L26short,datasets:[{
+      label:'Gap (Invoiced − Collected)',
+      data:gap2026.map(v=>v!==0?v:null),
+      backgroundColor:gap2026.map(v=>v>0?aDim:tDim),
+      borderColor:gap2026.map(v=>v>0?amber:teal),
+      borderWidth:1.5,borderRadius:4
+    }]},
+    options:{...bO(),plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>' Gap: '+fC(c.parsed.y)+(c.parsed.y>0?' (more invoiced than collected)':' (more collected than invoiced)')}}},
+      scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+        y:{grid:{color:c=>c.tick.value===0?'rgba(255,255,255,0.15)':'rgba(255,255,255,0.04)',lineWidth:c=>c.tick.value===0?1:0.5},ticks:{callback:v=>fN(v),color:'#64748b'}}}}});
+
+  // Outstanding table now built by processInvoices() from live sheet
+}
+
+function sortPipeline(){
+  var sortBy=document.getElementById('pipeSortTog')?.value||'prob';
+  var pipeline=window._pipelineData||[];
+  var sp;
+  var order={High:0,Medium:1,Low:2};
+  var byVal=function(a,b){return b.a-a.a;};
+  if(sortBy==='val'){
+    sp=[...pipeline].sort(byVal);
+  } else if(sortBy==='prob'){
+    // High first sorted by val, then Medium, then Low
+    var h=pipeline.filter(function(p){return p.s==='High';}).sort(byVal);
+    var m=pipeline.filter(function(p){return p.s==='Medium';}).sort(byVal);
+    var l=pipeline.filter(function(p){return p.s==='Low';}).sort(byVal);
+    sp=h.concat(m).concat(l);
+  } else if(sortBy==='high'){
+    var h=pipeline.filter(function(p){return p.s==='High';}).sort(byVal);
+    var rest=pipeline.filter(function(p){return p.s!=='High';}).sort(byVal);
+    sp=h.concat(rest);
+  } else if(sortBy==='med'){
+    var m=pipeline.filter(function(p){return p.s==='Medium';}).sort(byVal);
+    var rest=pipeline.filter(function(p){return p.s!=='Medium';}).sort(byVal);
+    sp=m.concat(rest);
+  } else {
+    var l=pipeline.filter(function(p){return p.s==='Low';}).sort(byVal);
+    var rest=pipeline.filter(function(p){return p.s!=='Low';}).sort(byVal);
+    sp=l.concat(rest);
+  }
+  var pb=document.getElementById('pb');if(!pb)return;
+  pb.innerHTML='';var n=1;
+  sp.forEach(function(p){
+    var bc=p.s==='High'?'bh':p.s==='Medium'?'bm':'bl';
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="rn">'+n+'.</td><td>'+p.c+'</td><td><span class="badge '+bc+'">'+p.s+'</span></td><td>'+(p.a?fC(p.a):'—')+'</td>';
+    pb.appendChild(tr);n++;
+  });
+  var tf=document.createElement('tr');tf.className='tr';
+  var tot=(window._pipelineData||[]).reduce(function(s,p){return s+p.a;},0);
+  tf.innerHTML='<td></td><td colspan="2"><strong>Grand Total</strong></td><td>'+fC(tot)+'</td>';
+  pb.appendChild(tf);
+}
+
+function processPipeline(rows){
+  // STUBBED — pipeline data now sourced from Invoice Tracker (Payment_status = Pipeline / Pipeline-won)
+  // processInvoices() sets window._pipelineData, window._pipeHigh, window._pipeMed and renders the tab
+}
+
+function updateProfitScorecard(){
+  const mode = document.getElementById('profitTog')?.value || 'ytd';
+  const s26  = window._s26 || [];
+  if(!s26.length) return;
+  let profit, rev, label;
+  if(mode === 'q1'){
+    const q1 = s26.filter((_,i)=>i<3).filter(r=>r.done);
+    profit = q1.reduce((s,r)=>s+r.pA,0);
+    rev    = q1.reduce((s,r)=>s+r.rA,0);
+    label  = 'Q1 2026';
+  } else if(mode === 'q2'){
+    const q2 = s26.slice(3,6).filter(r=>r.done);
+    profit = q2.reduce((s,r)=>s+r.pA,0);
+    rev    = q2.reduce((s,r)=>s+r.rA,0);
+    label  = 'Q2 2026';
+  } else {
+    const done = s26.filter(r=>r.done);
+    profit = done.reduce((s,r)=>s+r.pA,0);
+    rev    = done.reduce((s,r)=>s+r.rA,0);
+    label  = 'YTD';
+  }
+  const margin = rev>0?(profit/rev*100).toFixed(1)+'%':'—';
+  const sc = document.getElementById('sc_pA');
+  if(sc){ sc.textContent=fmt(profit); sc.className='sv '+(profit>=0?'g':'r'); }
+  const wrap = document.getElementById('sc_pA_wrap');
+  if(wrap) wrap.className='sc '+(profit>=0?'g':'r');
+  const mEl = document.getElementById('sc_mA');
+  if(mEl) mEl.textContent=margin;
+  const lbl1 = document.getElementById('sc_pA_label');
+  const lbl2 = document.getElementById('sc_mA_label');
+  if(lbl1) lbl1.textContent='Op Profit '+label;
+  if(lbl2) lbl2.textContent='Op Margin '+label;
+}
+
+function updateRunwayCard(){
+  const mode      = document.getElementById('rwyTog')?.value || 'excl';
+  const cash      = window._cash        || [];
+  const actualCount = window._actualCount || 0;
+  if(!cash.length || actualCount < 1){ return; }
+
+  // Current end balance = last confirmed month's actual closing balance
+  const latestActual = window._latestActual || cash[actualCount-1] || cash[0];
+  const endBal = latestActual.balA || 0;
+
+  // Next 3 forecast months after the last confirmed month
+  const fwd3 = cash.slice(actualCount, actualCount + 3);
+  if(!fwd3.length){
+    const el = document.getElementById('cm_runway');
+    if(el) el.textContent = '—';
+    return;
+  }
+
+  // Monthly loan + tax additions for 'incl' mode
+  // loanMonthly spread over remaining forecast months (same as scenario builder)
+  const fcstLeft   = Math.max(1, cash.slice(actualCount).length);
+  const loanMonthly = Math.abs(window._db1Loans  || 0) / fcstLeft;
+  // taxMonthly spread over Jun–Dec = 7 months (TAX_START index 5)
+  const TAX_MONTHS  = 7;
+  const taxMonthly  = Math.abs(window._db1Taxes  || 0) / TAX_MONTHS;
+
+  // Compute net cash flow per month for the 3 forward months
+  // cIF = forecast cash in, cOutF2 = base out (no tax, no loans) — already negative
+  const netFlows = fwd3.map((c, idx) => {
+    const i = actualCount + idx; // absolute month index
+    const baseNet = (c.cIF || 0) + (c.cOutF2 || 0); // cOutF2 is negative
+    if(mode === 'incl'){
+      // Deduct loan and tax (both outflows, Jun+ only = index 5+)
+      const loanOut = i >= 5 ? -loanMonthly : 0;
+      const taxOut  = i >= 5 ? -taxMonthly  : 0;
+      return baseNet + loanOut + taxOut;
+    }
+    return baseNet;
+  });
+
+  const avgNetCF = netFlows.reduce((s, v) => s + v, 0) / netFlows.length;
+
+  let val;
+  if(avgNetCF >= 0){
+    // Positive or neutral cash flow — not burning
+    val = Infinity;
+  } else {
+    // Negative: months until balance hits zero
+    val = endBal / Math.abs(avgNetCF);
+  }
+
+  const el   = document.getElementById('cm_runway');
+  const wrap = document.getElementById('cm_runway_wrap');
+  const sub  = document.getElementById('cm_runway_sub');
+  if(el){
+    el.textContent = val === Infinity ? '12+ mo' : (val > 0 ? val.toFixed(1)+' mo' : '< 0');
+    el.style.color = val < 0 ? 'var(--coral)' : val < 2 ? 'var(--amber)' : 'var(--teal)';
+  }
+  if(sub){
+    sub.textContent = mode==='incl'
+      ? 'months · incl loans & tax'
+      : 'months · excl loans & tax';
+  }
+  if(wrap){
+    const danger = val !== Infinity && val < 2;
+    const warn   = val !== Infinity && val >= 2 && val < 4;
+    wrap.style.borderColor = danger ? 'rgba(255,107,107,.4)' : warn ? 'rgba(245,166,35,.4)' : 'rgba(15,184,184,.4)';
+    wrap.style.background  = danger ? 'rgba(255,107,107,.06)' : warn ? 'rgba(245,166,35,.06)' : 'rgba(15,184,184,.06)';
+  }
+}
+
+function processRevenues(rows){
+  // Pipeline values no longer sourced here — now from Invoice Tracker via processInvoices()
+  try {
+    for(let i=0;i<rows.length;i++){
+      // Revenue sheet still used for staging data — pipeline rows ignored
+    }
+  } catch(e){ console.warn('Revenue parse failed', e); }
+}
+
+function processInvoices(rows){
+  // Resolve columns from header row using invoiceSchema — resilient to column shifts
+  window._invoiceColMap = mapHeaders(rows[0], invoiceSchema, invoiceFallbacks);
+  const C = window._invoiceColMap;
+  // DEMO MODE — replace real customer / project names with stable fake demo names
+  applyDisguise(rows, C.customer, C.project);
+  // Log live headers and col map for debugging
+  console.log('Invoice tracker live headers:', rows[0] ? rows[0].slice(0,25).join(' | ') : 'NO HEADER ROW');
+  console.log('Invoice COL map:', JSON.stringify(C));
+  console.log('Total rows in invoice CSV:', rows.length);
+
+  try {
+    const byCustomerProject = [];  // [{key, customer, project, amount}]
+    let grandTotal = 0;
+
+let notInvoicedTotal = 0;
+    let notInvByCustomer = {};
+    for(let i=1;i<rows.length;i++){
+      const r=rows[i];
+      if(!r[0]||!r[0].trim()) continue;
+      const colEStatus = (r[C.status]||'').trim().toLowerCase();
+      const colDStatus = (r[C.paymentStatus]||'').trim().toLowerCase();
+      if(colEStatus==='draft'){
+        const draftCust=(r[C.customer]||'').trim();
+        const draftAmt=pv(r[C.notInvoicedAmt]);
+        notInvoicedTotal+=draftAmt;
+        if(draftCust&&draftAmt>0){
+          notInvByCustomer[draftCust]=(notInvByCustomer[draftCust]||0)+draftAmt;
+        }
+        continue;
+      }
+      if(colDStatus !== 'outstanding') continue;
+      const customer = (r[C.customer]||'').trim();
+      if(!customer) continue;
+      const outstanding = Math.abs(pv(r[C.outstanding]));
+      if(outstanding <= 0) continue;
+      const project = (r[C.project]||'').trim();
+      const key = customer + '||' + project;
+      const existing = byCustomerProject.find(x=>x.key===key);
+      if(existing){ existing.amount += outstanding; }
+      else { byCustomerProject.push({key, customer, project, amount: outstanding}); }
+      grandTotal += outstanding;
+    }
+    window._notInvoiced = notInvoicedTotal;
+    window._notInvoicedByCustomer = notInvByCustomer;
+    const niEl2 = document.getElementById('col_not_inv');
+    if(niEl2) niEl2.textContent = fC(notInvoicedTotal);
+
+    // Build To Be Invoiced by customer table — col E (Status) = 'draft'
+    const notInvRows=[];  // [{key, customer, project, amount}]
+    for(let i=1;i<rows.length;i++){
+      const r=rows[i];if(!r[0]||!r[0].trim())continue;
+      const st=(r[C.status]||'').trim().toLowerCase();
+      if(st!=='draft')continue;
+      const cust=(r[C.customer]||'').trim();
+      const proj=(r[C.project]||'').trim();
+      const amt=pv(r[C.notInvoicedAmt]);
+      if(!cust||amt<=0)continue;
+      const key=cust+'||'+proj;
+      const existing=notInvRows.find(x=>x.key===key);
+      if(existing){ existing.amount+=amt; }
+      else { notInvRows.push({key,customer:cust,project:proj,amount:amt}); }
+    }
+    const niSorted=notInvRows.sort((a,b)=>b.amount-a.amount);
+    const niTbody=document.getElementById('not_inv_tbody');
+    const niTotEl=document.getElementById('not_inv_total');
+    if(niTbody){
+      niTbody.innerHTML='';
+      niSorted.forEach(({customer:cust,project:proj,amount:amt},i)=>{
+        const pct=notInvoicedTotal>0?(amt/notInvoicedTotal*100).toFixed(1):0;
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td class="rn">'+(i+1)+'.</td><td>'+cust+'</td><td style="color:var(--text2)">'+(proj||'—')+'</td><td>'+fC(amt)+'</td>'
+          +'<td><div style="display:flex;align-items:center;gap:8px;">'
+          +'<div style="height:6px;width:'+Math.max(2,pct*1.8)+'px;background:rgba(245,166,35,0.6);border-radius:3px"></div>'
+          +'<span style="font-family:var(--mono);font-size:11px">'+pct+'%</span></div></td>';
+        niTbody.appendChild(tr);
+      });
+    }
+    if(niTotEl) niTotEl.textContent=fC(notInvoicedTotal);
+
+    // Sort by amount desc
+    const sorted = byCustomerProject.sort((a,b)=>b.amount-a.amount);
+
+    // Live DSO calculation
+    const dsoByMonth={};
+    for(let i=1;i<rows.length;i++){
+      const r=rows[i];if(!r[0]||!r[0].trim())continue;
+      const _ds=(r[C.paymentStatus]||'').trim().toLowerCase();if(_ds!=='paid')continue;
+      if(!r[C.collectionDate]||!r[C.monthLabel]||!pv(r[C.amountDso]))continue;
+      const invD=new Date(r[C.invoiceDate]),colD=new Date(r[C.collectionDate]),colMo=(r[C.monthLabel]||'').trim();
+      if(isNaN(invD)||isNaN(colD)||!colMo)continue;
+      const dso=Math.round((colD-invD)/(86400000));
+      if(dso<0||dso>500)continue;
+      if(!dsoByMonth[colMo]){dsoByMonth[colMo]={sum:0,n:0};}
+      dsoByMonth[colMo].sum+=dso;dsoByMonth[colMo].n+=1;
+    }
+    const dsoSorted=Object.keys(dsoByMonth).sort();
+    const mN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    window._dsoMonths=dsoSorted.map(m=>{const p=m.split('-');return mN[parseInt(p[1])-1]+"'"+(p[0].slice(2));});
+    window._dsoVals  =dsoSorted.map(m=>Math.round(dsoByMonth[m].sum/dsoByMonth[m].n));
+
+    // Update ALL outstanding invoice displays
+    window._invoicesOutstanding = grandTotal;
+    window._notInvoiced = notInvoicedTotal;
+
+    // ── Live DSO calculation
+    
+    window._dsoAvg   =window._dsoVals.length?Math.round(window._dsoVals.reduce((s,v)=>s+v,0)/window._dsoVals.length):49;
+    const sv=[...window._dsoVals].sort((a,b)=>a-b);
+    const mi=Math.floor(sv.length/2);
+    window._dsoMedian=sv.length%2?sv[mi]:Math.round((sv[mi-1]+sv[mi])/2);
+
+    // Collections tab hero
+    const heroEl = document.getElementById('col_outstanding');
+    const subEl  = document.getElementById('col_outstanding_sub');
+    if(heroEl) heroEl.textContent = fC(grandTotal);
+    if(subEl)  subEl.textContent  = sorted.length + ' invoices outstanding';
+
+    // Collections tab table footer
+    const totEl = document.getElementById('out_total_val');
+    if(totEl) totEl.textContent = fC(grandTotal);
+
+    // Cash Flow tab hero card
+    const cfEl = document.getElementById('cm_invoices');
+    if(cfEl) cfEl.textContent = fC(grandTotal);
+
+    // Collections tab outstanding scorecard
+    const cinvEl = document.getElementById('col_inv_outstanding');
+    if(cinvEl) cinvEl.textContent = fC(grandTotal);
+
+    // DSO hero card
+    const dsoEl = document.getElementById('dso_outstanding');
+    if(dsoEl) dsoEl.textContent = fC(grandTotal);
+
+    // Build table
+    const tbody = document.getElementById('out_tbody');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+    sorted.forEach(({customer, project, amount}, i)=>{
+      const pct = grandTotal > 0 ? (amount/grandTotal*100).toFixed(1) : 0;
+      const barW = Math.max(2, Math.min(180, pct*1.8));
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="rn">'+(i+1)+'.</td>'+
+        '<td>'+customer+'</td>'+
+        '<td style="color:var(--text2)">'+(project||'—')+'</td>'+
+        '<td>'+fC(amount)+'</td>'+
+        '<td><div style="display:flex;align-items:center;gap:8px;">'+
+          '<div style="height:6px;width:'+barW+'px;background:rgba(15,184,184,0.6);border-radius:3px;min-width:2px"></div>'+
+          '<span style="font-family:var(--mono);font-size:11px">'+pct+'%</span>'+
+        '</div></td>';
+      tbody.appendChild(tr);
+    });
+
+    // Update DSO context note with live total
+    window._invOutstanding = grandTotal;
+    window._invoicesOutstanding = grandTotal;
+    const cinvEl2 = document.getElementById('col_inv_out');
+    if(cinvEl2) { cinvEl2.textContent = grandTotal > 0 ? fC(grandTotal) : '—'; }
+    window._invCount = sorted.length;
+
+    // ── PIPELINE from Invoice Tracker ─────────────────────────────────────────
+    // Source: Payment_status (col D) = 'Pipeline' or 'Pipeline-won'
+    // Customer from Customer (col H), Probability from Status (col E), Amount from Amount_noVAT (col L)
+    const pipeline = [];
+    for(let i=1;i<rows.length;i++){
+      const r=rows[i];
+      if(!r[0]||!r[0].trim()) continue;
+      const ps=(r[C.paymentStatus]||'').trim().toLowerCase();
+      if(ps!=='pipeline-won'&&ps!=='pipeline') continue;
+      const cust=(r[C.customer]||'').trim();
+      // Pipeline-won = always High regardless of col E value
+      const status = ps==='pipeline-won' ? 'High' : (r[C.status]||'').trim();
+      const amt=pv(r[C.amountNoVat]);          // col L: Amount_noVAT
+      if(!cust) continue;
+      pipeline.push({c:cust, s:status, a:amt});
+    }
+    window._pipelineData = pipeline;
+    const _pH2 = pipeline.filter(p=>p.s==='High').reduce((s,p)=>s+p.a,0);
+    const _pM2 = pipeline.filter(p=>p.s==='Medium').reduce((s,p)=>s+p.a,0);
+    const _pL2 = pipeline.filter(p=>p.s==='Low').reduce((s,p)=>s+p.a,0);
+    window._pipeHigh = _pH2;
+    window._pipeMed  = _pM2;
+    const pipeTot = pipeline.reduce((s,p)=>s+p.a,0); // ALL rows — matches table grand total
+    // Pipeline tab scorecards
+    const elP=id=>document.getElementById(id);
+    if(elP('ps_high'))  elP('ps_high').textContent=fC(_pH2);
+    if(elP('ps_med'))   elP('ps_med').textContent=fC(_pM2);
+    if(elP('ps_low'))   elP('ps_low').textContent=fC(_pL2);
+    if(elP('ps_total')) elP('ps_total').textContent=fC(pipeTot);
+    // Pipeline tab table — use sortPipeline() to respect dropdown
+    setTimeout(function(){ sortPipeline(); }, 0);
+    // Pipeline tab donut
+    destroyChart('donut');
+    const dEl=document.getElementById('donut');
+    if(dEl){
+      charts['donut']=new Chart(dEl,{type:'doughnut',
+        data:{labels:['Low','Medium','High'],datasets:[{data:[_pL2,_pM2,_pH2],
+          backgroundColor:[teal,amber,coral],borderWidth:3,borderColor:'#161b27',hoverOffset:6}]},
+        options:{responsive:true,maintainAspectRatio:true,cutout:'58%',
+          plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:14,color:'#94a3b8',font:{size:11},usePointStyle:true}},
+            tooltip:{callbacks:{label:c=>' '+c.label+': $'+c.parsed.toLocaleString()}}}}});
+    }
+
+  } catch(e){ console.warn('Invoice parse failed', e); }
+}
+
+function processCFF(rows){
+  // CF_f sheet — rows identified by multi-column label match (resilient to row number changes)
+  // Monthly values at cols 17-28 (Jan-Dec 2026) — structural offset, stable
+  const CFF_MONTH_OFFSET = 17; // Jan 2026 starts at column index 17
+  const CFF_MONTH_COUNT  = 12;
+
+  // Helper to extract 12 monthly values from a matched row
+  function extractMonthly(row) {
+    const vals = [];
+    for(let m = 0; m < CFF_MONTH_COUNT; m++) {
+      vals.push(Math.abs(pv(row[CFF_MONTH_OFFSET + m])) || 0);
+    }
+    return vals;
+  }
+
+  try {
+    // Find Payroll row: col B='Payroll', col C='Salaries', col D='Payroll'
+    const payrollRow = findRowByMultiLabel(rows, {1:'Payroll', 2:'Salaries', 3:'Payroll'});
+    if(payrollRow) {
+      window._payrollMonthly = extractMonthly(payrollRow);
+    }
+
+    // Find Workforce row: col B='Direct Cost', col C='DC', col D='Workforce'
+    const workforceRow = findRowByMultiLabel(rows, {1:'Direct Cost', 2:'DC', 3:'Workforce'});
+    if(workforceRow) {
+      window._workforceMonthly = extractMonthly(workforceRow);
+    }
+  } catch(e){ console.warn('CF_f parse failed', e); }
+}
+
+function processDB1(rows){
+  // DB1: find header row then Cash Today row by name — header-based for resilience
+  try {
+    // Find header row (contains 'Cash banks' or 'Loans')
+    let hdrRow = null, hdrIdx = -1;
+    for(let i=0;i<rows.length;i++){
+      const r=rows[i];
+      if(r.some(v=>v&&v.toString().toLowerCase().includes('cash banks'))){
+        hdrRow=r; hdrIdx=i; break;
+      }
+    }
+
+    // Resolve column indices from header row
+    const _h = (name) => hdrRow ? hdrRow.findIndex(v=>v&&v.toString().toLowerCase().trim().includes(name.toLowerCase())) : -1;
+    const iB = _h('cash banks');   // Banks
+    const iS = _h('cash safe');    // Safe
+    const iP = _h('cash projects');// Projects
+    const iL = _h('loans');        // Loans
+    const iT = _h('taxes');        // Taxes
+    const iN = _h('net of dues') > -1 ? _h('net of dues') : _h('balance net'); // Net balance
+
+    // Fallback to known indices if header not found
+    const ci = (found, fb) => found > -1 ? found : fb;
+
+    // Find Cash Today data row
+    let dataRow = null;
+    for(let i=0;i<rows.length;i++){
+      if((rows[i][0]||'').toString().trim()==='Cash Today'){
+        dataRow=rows[i]; break;
+      }
+    }
+    if(!dataRow) dataRow=rows[10]; // fallback row 11
+
+    if(dataRow){
+      const banks    = pv(dataRow[ci(iB,1)]);
+      const safe     = pv(dataRow[ci(iS,2)]);
+      const projects = pv(dataRow[ci(iP,3)]);
+      const loans    = pv(dataRow[ci(iL,13)]);
+      const taxes    = pv(dataRow[ci(iT,14)]);
+      window._db1Banks=banks;window._db1Safe=safe;window._db1Projects=projects;
+      window._db1Loans=loans;window._db1Taxes=taxes;
+      const s=(id,v,neg=false)=>{const el=document.getElementById(id);if(el)el.textContent=neg?(v?'-'+fC(Math.abs(v)):'—'):fC(v);};
+      s('cm_banks',banks);s('cm_safe',safe);s('cm_projects',projects);
+      s('cm_loans',loans,true);s('cm_taxes',taxes,true);
+      const totalCash=banks+safe+projects;
+      const elTotal=document.getElementById('cm_total_cash');
+      if(elTotal) elTotal.textContent=fC(totalCash);
+      // Update tax toggle labels with live value
+      const taxAmt=Math.abs(taxes||31735);
+      // Update scenario amount labels
+      const scTax=document.getElementById('scen_tax_amt');
+      const scLoan=document.getElementById('scen_loan_amt');
+      if(scTax) scTax.textContent='Total: '+fC(taxAmt)+' (from DB1)';
+      if(scLoan) scLoan.textContent='Total: '+fC(Math.abs(loans||65117))+' (from DB1)';
+      const tl1=document.getElementById('taxTogLabel');
+      const tl2=document.getElementById('scenTaxLabel');
+      if(tl1) tl1.textContent='Tax ('+fC(taxAmt)+')';
+      if(tl2) tl2.textContent='Tax ('+fC(taxAmt)+')';
+      // Reference date from row 12 col 1 (B13)
+      const dateRow=rows[12]||rows[11];
+      const refDate=(dateRow&&dateRow[1])?dateRow[1].toString().trim():'';
+      if(refDate){
+        window._refDate=refDate;
+        // Update all date displays across dashboard
+        document.querySelectorAll('.ref-date').forEach(el=>el.textContent=refDate);
+        const hDate=document.getElementById('cm_banks_date');
+        if(hDate)hDate.textContent=refDate;
+      }
+    }
+  } catch(e){console.warn('DB1 parse failed',e);}
+}
+
+function buildRefTable(){
+  var tbody=document.getElementById('ref_tbody');
+  if(!tbody){ console.log('ref_tbody not in DOM - reference data available in window._refData'); return; }
+  tbody.innerHTML='';
+  var s26=window._s26||[];
+  var cash=window._cash||[];
+  var actM=cash.filter(function(c){return c.cIA!==0;});
+  var ytdIn=cash.reduce(function(s,c){return s+(c.cIA||0);},0);
+  var ytdOut=cash.reduce(function(s,c){return s+(c.cOA_op||0);},0);
+  var t26=s26.filter(function(r){return r.done;});
+  var totRA=t26.reduce(function(s,r){return s+r.rA;},0);
+  var totPA=t26.reduce(function(s,r){return s+r.pA;},0);
+  var totSA=t26.reduce(function(s,r){return s+r.sA;},0);
+  var totGA=t26.reduce(function(s,r){return s+r.gA;},0);
+  var totEA=t26.reduce(function(s,r){return s+r.eA;},0);
+  var totRF=s26.reduce(function(s,r){return s+r.rF;},0);
+  var latA=actM.length?actM[actM.length-1]:cash[0]||{};
+  var refDate=window._refDate||'—';
+
+  var rows=[
+    ['Cash Flow','Cash Banks',fC(window._db1Banks||0),'DB 1','Cash Today row · header: Cash banks','Name-resolved on load'],
+    ['Cash Flow','Cash Safe',fC(window._db1Safe||0),'DB 1','Cash Today row · header: Cash Safe','Name-resolved on load'],
+    ['Cash Flow','Cash in Projects',fC(window._db1Projects||0),'DB 1','Cash Today row · header: Cash Projects','Name-resolved on load'],
+    ['Cash Flow','Loans Due','-'+fC(Math.abs(window._db1Loans||0)),'DB 1','Cash Today row · header: Loans','Name-resolved on load'],
+    ['Cash Flow','Taxes Due','-'+fC(Math.abs(window._db1Taxes||0)),'DB 1','Cash Today row · header: Taxes','Name-resolved on load'],
+    ['Cash Flow','Reference Date',refDate,'DB 1','Row 13 · Col B [1]','Format DD.MM'],
+    ['Cash Flow','Invoices Outstanding',fC(window._invoicesOutstanding||0),'Invoice Tracker','Col U [20]','Filter: Col D = Invoiced'],
+    ['Cash Flow','Not Yet Invoiced',fC(window._notInvoiced||0),'Invoice Tracker','Col K [10]','Filter: Col D = Not Invoiced'],
+    ['Cash Flow','Cash In YTD',fC(ytdIn),'Staging_cash','Col G [6] · 2026 rows','Sum of actual months'],
+    ['Cash Flow','Cash Out YTD',fC(ytdOut),'Staging_cash','Col I [8] · 2026 rows','Cash Out (A) Op+fin · sum actual months'],
+    ['Cash Flow','Cash Balance (A)',fC(latA.balA||0),'Staging_cash','Col P [15] in live sheet','Latest actual month — name-resolved'],
+    ['Cash Flow','Balance F2 (no loans)',fC(cash.length?cash[cash.length-1].balF2||0:0),'Staging_cash','Col P [15]','Dec forecast · no loans'],
+    ['Cash Flow','Balance F3 (incl loans)',fC(cash.length?cash[cash.length-1].balF2||0:0),'Staging_cash','Col P [15]','Dec forecast base (no tax no loans)'],
+    ['Cash Flow','Runway (no loans)',(latA.runwayT?latA.runwayT.toFixed(2)+' mo':'—'),'Staging_cash','Col T [19]','Latest actual month'],
+    ['Cash Flow','Runway (incl loans)',(latA.runwayU?latA.runwayU.toFixed(2)+' mo':'—'),'Staging_cash','Col U [20]','Latest actual month'],
+    ['Cash Flow','Pipeline High (scenario)',fC(window._pipeHigh||0),'Invoice Tracker','Col D=Pipeline/Pipeline-won · Col E=High','Used in scenario builder'],
+    ['Cash Flow','Pipeline Medium (scenario)',fC(window._pipeMed||0),'Invoice Tracker','Col D=Pipeline/Pipeline-won · Col E=Medium','Used in scenario builder'],
+    ['2026 Financials','Revenue (A) YTD',fC(totRA),'Staging','Col D [3] · done rows','Total Revenue Invoiced (A)'],
+    ['2026 Financials','Sales (A) YTD',fC(totSA),'Staging','Col T [19] · done rows','Sales (A)'],
+    ['2026 Financials','Grants (A) YTD',fC(totGA),'Staging','Col Z [25] · done rows','Grants (A)'],
+    ['2026 Financials','Expenses (A) YTD',fC(totEA),'Staging','Col N [13] or O [14]','N if filled else O'],
+    ['2026 Financials','Op Profit (A) YTD',fC(totPA),'Staging','Col S [18] · done rows','Operating Profit (A)'],
+    ['2026 Financials','Full Year Revenue Target',fC(totRF),'Staging','Col H [7] · all 2026 rows','Total Revenue (F) incl pipeline'],
+    ['Pipeline','High Probability',fC(window._pipeHigh||0),'Invoice Tracker','Col D=Pipeline/Pipeline-won · Col E=High','Amount_noVAT col L'],
+    ['Pipeline','Medium Probability',fC(window._pipeMed||0),'Invoice Tracker','Col D=Pipeline/Pipeline-won · Col E=Medium','Amount_noVAT col L'],
+    ['Collections','YTD Collected',fC(ytdIn),'Staging_cash','Col G [6] · 2026 rows','Sum where cIA > 0'],
+    ['Collections','Invoices Outstanding',fC(window._invoicesOutstanding||0),'Invoice Tracker','Col U [20]','Filter: Col D = Invoiced'],
+    ['Collections','Not Yet Invoiced',fC(window._notInvoiced||0),'Invoice Tracker','Col K [10]','Filter: Col D = Not Invoiced'],
+    ['Collections','DSO Trend','live calc','Invoice Tracker','Col A [0] and Col P [15]','Days between invoice date and collection'],
+    ['Collections','Collected by Month',fC(ytdIn),'Staging_cash','Col G [6] · 2026 rows','Monthly cIA values'],
+  ];
+
+  var lastTab='';
+  rows.forEach(function(r){
+    var tab=r[0],metric=r[1],val=r[2],sheet=r[3],cols=r[4],notes=r[5];
+    if(tab!==lastTab){
+      lastTab=tab;
+      var hr=document.createElement('tr');
+      hr.innerHTML='<td colspan="6" style="background:var(--bg3);color:var(--teal);font-weight:700;font-size:11px;padding:8px 13px;text-align:left;letter-spacing:.5px">'+tab.toUpperCase()+'</td>';
+      tbody.appendChild(hr);
+    }
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td style="text-align:left;color:var(--text3)">'+tab+'</td>'
+      +'<td style="text-align:left;font-weight:600">'+metric+'</td>'
+      +'<td style="font-family:var(--mono);color:var(--teal);text-align:right">'+val+'</td>'
+      +'<td style="color:#6699CC;text-align:left">'+sheet+'</td>'
+      +'<td style="color:#66AA66;text-align:left;font-size:11px">'+cols+'</td>'
+      +'<td style="color:var(--text3);font-size:11px;text-align:left">'+notes+'</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function buildColChart(){
+  const colActual=window._colActual||[];
+  const colFcstNP=window._colFcstNP||[];
+  const colL26_c=window._colL26_c||["Jan '26","Feb '26","Mar '26","Apr '26","May '26","Jun '26","Jul '26","Aug '26","Sep '26","Oct '26","Nov '26","Dec '26"];
+  const _H=window._pipeHigh||0;
+  const _M=window._pipeMed||0;
+  const _ccc=7; // CCC: cash starts Aug (month index 7)
+  const _hpm=_H/(12-_ccc), _mpm=_M/(12-_ccc);
+  const colHighPM=Array.from({length:12},(_,i)=>i>=_ccc?_hpm:0);
+  const colMedPM =Array.from({length:12},(_,i)=>i>=_ccc?_mpm:0);
+  const usePipe=(document.getElementById('colFcstTog')?.value||'nopipe')==='pipe';
+
+  // Scorecards
+  const ytdAct=colActual.reduce((s,v)=>s+(v||0),0);
+  const fcstFull=colFcstNP.reduce((s,v)=>s+(v||0),0)+(usePipe?(_H+_M):0);
+  const scAct=document.getElementById('col_sc_actual');
+  const scFcst=document.getElementById('col_sc_fcst');
+  if(scAct) scAct.textContent=fC(ytdAct);
+  if(scFcst) scFcst.textContent=fC(fcstFull);
+
+  destroyChart('col_fwd');
+  const el=document.getElementById('col_fwd');if(!el)return;
+
+  // Only show base forecast bar where cIF > 0 (not zero-padded months)
+  const datasets=[
+    {label:'Base Forecast',data:colFcstNP.map((v,i)=>colActual[i]>0?null:(v>0?v:null)),type:'bar',
+     backgroundColor:tA,borderColor:teal,
+     borderWidth:1,borderRadius:3,order:2,stack:'s'}
+  ];
+  if(usePipe){
+    datasets.push({label:'Pipeline — High',data:colHighPM.map((v,i)=>colActual[i]>0?null:(v||null)),type:'bar',
+      backgroundColor:'rgba(99,179,237,0.55)',borderRadius:3,order:2,stack:'s'});
+    datasets.push({label:'Pipeline — Medium',data:colMedPM.map((v,i)=>colActual[i]>0?null:(v||null)),type:'bar',
+      backgroundColor:'rgba(63,131,248,0.45)',borderRadius:3,order:2,stack:'s'});
+  }
+  // Actual as solid teal bars
+  datasets.push({
+    label:'Actual Collected',
+    data:colActual.map(v=>v>0?v:null),
+    type:'bar',
+    backgroundColor:teal,
+    borderColor:teal,
+    borderWidth:0,borderRadius:3,order:1,stack:'s'
+  });
+
+  charts['col_fwd']=new Chart(el,{type:'bar',
+    data:{labels:colL26_c,datasets},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{position:'top',labels:{boxWidth:10,padding:12,color:'#94a3b8',font:{size:11},usePointStyle:true}},
+        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}
+      },
+      scales:{
+        x:{stacked:true,grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+        y:{stacked:true,grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>fN(v),color:'#64748b'}}
+      }
+    }});
+}
+
+function switchSubTab(view, btn){
+  // Hide all sub-views
+  document.querySelectorAll('.sub-view').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.sub-tab').forEach(el=>el.classList.remove('active'));
+  // Show selected
+  const sv = document.getElementById('sv-'+view);
+  if(sv) sv.style.display='block';
+  if(btn) btn.classList.add('active');
+  // Rebuild charts for the newly shown view
+  setTimeout(()=>{
+    if(view==='fin26'){ buildSalesChart(); updateF(); }
+    if(view==='fin25'){ /* charts already built */ }
+    if(view==='q1')   { buildQ1(); }
+    if(view==='q2')   { buildQ2(); }
+    Object.values(charts).forEach(c=>{try{c.resize();}catch(e){}});
+  },50);
+}
+
+function saveScenDefault(){
+  const vals={
+    pipe:     document.getElementById('scen_pipe')?.value||'1',
+    oblig:    document.getElementById('scen_obligations')?.value||'1',
+    tax:      document.getElementById('scen_tax')?.value||'1',
+    payroll:  document.getElementById('scen_payroll')?.value||'0'
+  };
+  localStorage.setItem('scen_defaults', JSON.stringify(vals));
+  const note=document.getElementById('scen_default_note');
+  if(note){note.textContent='Saved ✓';setTimeout(()=>note.textContent='',2000);}
+}
+
+function loadScenDefaults(){
+  try{
+    const saved=localStorage.getItem('scen_defaults');
+    if(!saved) return;
+    const vals=JSON.parse(saved);
+    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
+    set('scen_pipe',    vals.pipe);
+    set('scen_obligations', vals.oblig);
+    set('scen_tax',     vals.tax);
+    set('scen_payroll', vals.payroll);
+    const note=document.getElementById('scen_default_note');
+    if(note) note.textContent='Default loaded';
+    setTimeout(()=>{const n=document.getElementById('scen_default_note');if(n)n.textContent='';},2000);
+  } catch(e){}
+}
+
+function goTab(id,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('page-'+id).classList.add('active');
+  // If switching to revpnl, activate default sub-tab (fin26)
+  if(id==='revpnl'){
+    const defaultBtn=document.getElementById('st_fin26');
+    switchSubTab('fin26', defaultBtn);
+  }
+  setTimeout(()=>{const activePage=document.querySelector('.page.active');Object.entries(charts).forEach(([k,c])=>{try{const canvas=c.canvas;if(canvas&&activePage&&activePage.contains(canvas))c.resize();}catch(e){}});},50);
+}
+
+loadAllData();
+
+</script>
+</body>
+</html>
