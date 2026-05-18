@@ -11,14 +11,14 @@
 <style>
 
 :root{
-  --bg:#0f1117;--bg2:#161b27;--bg3:#1e2535;--bg4:#252d40;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
-  --teal:#0fb8b8;--tDim:rgba(15,184,184,0.14);
-  --coral:#ff6b6b;--cDim:rgba(255,107,107,0.16);
-  --green:#2ECC8F;--gDim:rgba(46,204,143,0.14);
-  --amber:#f5a623;--aDim:rgba(245,166,35,0.14);
-  --cyan:rgba(103,232,249,0.75);
-  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --bg:#F4F5F7;--bg2:#ffffff;--bg3:#F8F9FB;--bg4:#cbd5e1;
+  --border:rgba(15,23,42,0.08);--border2:rgba(15,23,42,0.16);
+  --teal:#0d9488;--tDim:rgba(13,148,136,0.12);
+  --coral:#dc2626;--cDim:rgba(220,38,38,0.10);
+  --green:#65a30d;--gDim:rgba(101,163,13,0.12);
+  --amber:#ea580c;--aDim:rgba(234,88,12,0.12);
+  --cyan:rgba(14,116,144,0.85);
+  --text:#0f172a;--text2:#475569;--text3:#64748b;
   --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
   --radius:14px;
 }
@@ -29,8 +29,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .logo{font-size:24px;font-weight:700;letter-spacing:1.5px;}
 .lb,.lo{color:var(--teal);}.ld{color:var(--coral);}.lt{color:var(--text);}
 .header-sub{font-size:13px;font-weight:500;color:var(--text3);}
-.refresh-btn{font-family:var(--font);font-size:11px;font-weight:600;color:var(--teal);background:var(--tDim);border:1px solid rgba(15,184,184,.4);border-radius:20px;padding:5px 14px;cursor:pointer;transition:all .2s;}
-.refresh-btn:hover{background:rgba(15,184,184,.25);}.refresh-btn.loading{opacity:.5;pointer-events:none;}
+.refresh-btn{font-family:var(--font);font-size:11px;font-weight:600;color:var(--teal);background:var(--tDim);border:1px solid rgba(13,148,136,.4);border-radius:20px;padding:5px 14px;cursor:pointer;transition:all .2s;}
+.refresh-btn:hover{background:rgba(13,148,136,.25);}.refresh-btn.loading{opacity:.5;pointer-events:none;}
 .hdate{font-size:11px;color:var(--text3);background:var(--bg3);padding:5px 13px;border-radius:20px;border:1px solid var(--border);}
 .tabs{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 36px;display:flex;gap:4px;position:sticky;top:62px;z-index:100;}
 .tab{padding:14px 20px;font-size:13px;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;user-select:none;}
@@ -38,30 +38,30 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .page{display:none;padding:28px 36px 48px;max-width:1440px;margin:0 auto;overflow:hidden;}
 .page.active{display:block;animation:fi .25s ease;}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.loading-overlay{position:fixed;inset:0;background:rgba(15,17,23,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;gap:20px;}
+.loading-overlay{position:fixed;inset:0;background:rgba(246,248,251,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;gap:20px;}
 .loading-overlay.hidden{display:none;}
 .spinner{width:44px;height:44px;border:3px solid var(--bg3);border-top-color:var(--teal);border-radius:50%;animation:spin 0.8s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-text{font-size:14px;font-weight:600;color:var(--text2);}
-.error-bar{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.4);border-radius:10px;padding:14px 20px;font-size:12px;color:var(--coral);margin:16px 36px;display:none;line-height:1.7;}
+.error-bar{background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.4);border-radius:10px;padding:14px 20px;font-size:12px;color:var(--coral);margin:16px 36px;display:none;line-height:1.7;}
 .slabel{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:22px;}
 .slabel span{color:var(--teal);}
 .card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;}
-.card.accent{border-color:rgba(15,184,184,.28);}
+.card.accent{border-color:rgba(13,148,136,.28);}
 .cw{position:relative;height:268px;}.cw.tall{height:320px;}.cw.short{height:210px;}
 .ch{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:16px;flex-wrap:wrap;}
 .ctitle{font-size:13px;font-weight:700;color:var(--text);}
 .csub{font-size:11px;color:var(--text3);margin-top:3px;}
 .scr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
 .sc{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;text-align:center;min-width:110px;}
-.sc.g{border-color:rgba(46,204,143,.5);background:var(--gDim);}
-.sc.r{border-color:rgba(255,107,107,.5);background:var(--cDim);}
-.sc.t{border-color:rgba(15,184,184,.5);background:var(--tDim);}
-.sc.a{border-color:rgba(245,166,35,.5);background:var(--aDim);}
+.sc.g{border-color:rgba(101,163,13,.5);background:var(--gDim);}
+.sc.r{border-color:rgba(220,38,38,.5);background:var(--cDim);}
+.sc.t{border-color:rgba(13,148,136,.5);background:var(--tDim);}
+.sc.a{border-color:rgba(234,88,12,.5);background:var(--aDim);}
 .slb{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
 .sv{font-size:20px;font-weight:700;font-family:var(--mono);}
 .sv.g{color:var(--green);}.sv.r{color:var(--coral);}.sv.t{color:var(--teal);}.sv.a{color:var(--amber);}.sv.w{color:var(--text);}
-.ts{font-family:var(--font);font-size:12px;font-weight:600;color:var(--teal);background:var(--bg3);border:1.5px solid rgba(15,184,184,.5);border-radius:8px;padding:6px 26px 6px 11px;appearance:none;cursor:pointer;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%230fb8b8' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;}
+.ts{font-family:var(--font);font-size:12px;font-weight:600;color:var(--teal);background:var(--bg3);border:1.5px solid rgba(13,148,136,.5);border-radius:8px;padding:6px 26px 6px 11px;appearance:none;cursor:pointer;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%230fb8b8' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;}
 .tl{font-size:11px;color:var(--text3);font-weight:600;}
 .yc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
 .yyy{font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--text3);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);}
@@ -78,7 +78,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .vt th:first-child{text-align:left;}
 .vt td{padding:8px 13px;border-bottom:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;text-align:right;}
 .vt td:first-child{font-family:var(--font);color:var(--text2);text-align:left;}
-.vt tr:hover td{background:rgba(255,255,255,.02);}
+.vt tr:hover td{background:rgba(15,23,42,0.03);}
 .vt .pos{color:var(--green);}.vt .neg{color:var(--coral);}
 .vt tfoot td{font-weight:700;color:var(--teal);background:var(--bg3);border-top:1px solid var(--border2);}
 /* HERO */
@@ -93,18 +93,18 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .hero-badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;margin-top:8px;}
 .hb-red{background:var(--cDim);color:var(--coral);}.hb-amber{background:var(--aDim);color:var(--amber);}.hb-green{background:var(--gDim);color:var(--green);}.hb-teal{background:var(--tDim);color:var(--teal);}
 .alert-bar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:10px;margin-bottom:20px;font-size:12px;font-weight:600;}
-.alert-bar.critical{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.4);color:var(--coral);}
-.alert-bar.good{background:rgba(46,204,143,.1);border:1px solid rgba(46,204,143,.4);color:var(--green);}
+.alert-bar.critical{background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.4);color:var(--coral);}
+.alert-bar.good{background:rgba(101,163,13,.1);border:1px solid rgba(101,163,13,.4);color:var(--green);}
 .section-divider{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);margin:24px 0 14px;display:flex;align-items:center;gap:10px;}
 .section-divider::after{content:'';flex:1;height:1px;background:var(--border);}
 /* CASH METRICS GRID */
 .cash-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px;}
 .cash-grid-2{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px;}
 .cm{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
-.cm.t{border-color:rgba(15,184,184,.4);background:rgba(15,184,184,.06);}
-.cm.r{border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.06);}
-.cm.g{border-color:rgba(46,204,143,.4);background:rgba(46,204,143,.06);}
-.cm.a{border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.06);}
+.cm.t{border-color:rgba(13,148,136,.4);background:rgba(13,148,136,.06);}
+.cm.r{border-color:rgba(220,38,38,.4);background:rgba(220,38,38,.06);}
+.cm.g{border-color:rgba(101,163,13,.4);background:rgba(101,163,13,.06);}
+.cm.a{border-color:rgba(234,88,12,.4);background:rgba(234,88,12,.06);}
 .cml{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
 .cmv{font-size:22px;font-weight:700;font-family:var(--mono);line-height:1;}
 .cmv.t{color:var(--teal);}.cmv.r{color:var(--coral);}.cmv.g{color:var(--green);}.cmv.a{color:var(--amber);}.cmv.w{color:var(--text);}
@@ -112,9 +112,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 /* PIPELINE */
 .ps-row{display:flex;gap:12px;margin-bottom:20px;}
 .ps{flex:1;background:var(--bg2);border-radius:var(--radius);padding:14px 18px;border:1px solid var(--border);}
-.ps.h{border-color:rgba(255,107,107,.4);background:var(--cDim);}
-.ps.m{border-color:rgba(245,166,35,.4);background:var(--aDim);}
-.ps.l{border-color:rgba(15,184,184,.4);background:var(--tDim);}
+.ps.h{border-color:rgba(220,38,38,.4);background:var(--cDim);}
+.ps.m{border-color:rgba(234,88,12,.4);background:var(--aDim);}
+.ps.l{border-color:rgba(13,148,136,.4);background:var(--tDim);}
 .psl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
 .psv{font-size:20px;font-weight:700;font-family:var(--mono);}
 .ps.h .psv{color:var(--coral);}.ps.m .psv{color:var(--amber);}.ps.l .psv{color:var(--teal);}
@@ -125,7 +125,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .pt th:last-child{text-align:right;}
 .pt td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text);}
 .pt td:last-child{text-align:right;font-family:var(--mono);}
-.pt tr:hover td{background:rgba(255,255,255,.02);}
+.pt tr:hover td{background:rgba(15,23,42,0.03);}
 .pt .tr td{font-weight:700;color:var(--teal);background:var(--bg3);border-top:1px solid var(--border2);}
 .rn{color:var(--text3);font-size:11px;}
 .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
@@ -152,7 +152,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .out-table-wrap th:nth-child(4),.out-table-wrap td:nth-child(4){width:160px;text-align:right;font-family:var(--mono);}
 .out-table-wrap th:nth-child(5),.out-table-wrap td:nth-child(5){width:140px;text-align:right;}
 .out-table-wrap td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.out-table-wrap tr:hover td{background:rgba(255,255,255,.02);}
+.out-table-wrap tr:hover td{background:rgba(15,23,42,0.03);}
 .out-table-wrap tfoot td{font-weight:700;color:var(--teal);background:var(--bg3);border-top:1px solid var(--border2);}
 .out-table-wrap tfoot td:nth-child(3){text-align:right;font-family:var(--mono);}
 .out-table-wrap tfoot td:nth-child(4){text-align:right;}
@@ -162,7 +162,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     font-family:var(--font);transition:all .2s;letter-spacing:.3px;
   }
   .sub-tab:hover{border-color:var(--teal);color:var(--teal);}
-  .sub-tab.active{background:var(--teal);border-color:var(--teal);color:#0a0f1a;font-weight:700;}
+  .sub-tab.active{background:var(--teal);border-color:var(--teal);color:#ffffff;font-weight:700;}
 
 </style>
 </head>
@@ -401,21 +401,21 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <span style="font-size:18px">🚨</span><span id="cashAlertText"></span>
   </div>
   <!-- ── Total Cash Position — hero card ── -->
-  <div class="cm-hero" style="background:rgba(15,184,184,.06);border:1px solid rgba(15,184,184,.25);border-radius:10px;padding:14px 20px;margin-bottom:14px;display:flex;align-items:center;gap:0;">
+  <div class="cm-hero" style="background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.25);border-radius:10px;padding:14px 20px;margin-bottom:14px;display:flex;align-items:center;gap:0;">
     <!-- Total -->
-    <div style="flex:0 0 auto;padding-right:24px;border-right:1px solid rgba(255,255,255,.07);">
+    <div style="flex:0 0 auto;padding-right:24px;border-right:1px solid rgba(15,23,42,.08);">
       <div style="font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--text3);text-transform:uppercase;margin-bottom:2px;">Total Cash</div>
       <div id="cm_total_cash" style="font-size:28px;font-weight:700;font-family:var(--mono);color:var(--teal);line-height:1.1;">—</div>
       <div class="cms ref-date" style="font-size:10px;color:var(--text3);margin-top:2px;">—</div>
     </div>
     <!-- Breakdown -->
     <div style="display:flex;flex:1;padding-left:20px;gap:0;">
-      <div style="flex:1;padding:0 16px;border-right:1px solid rgba(255,255,255,.07);">
+      <div style="flex:1;padding:0 16px;border-right:1px solid rgba(15,23,42,.08);">
         <div style="font-size:10px;color:var(--text3);letter-spacing:.05em;margin-bottom:2px;">Banks</div>
         <div id="cm_banks" style="font-size:16px;font-weight:600;font-family:var(--mono);color:var(--text);">—</div>
         <div class="cms ref-date" style="font-size:10px;color:var(--text3);margin-top:1px;">—</div>
       </div>
-      <div style="flex:1;padding:0 16px;border-right:1px solid rgba(255,255,255,.07);">
+      <div style="flex:1;padding:0 16px;border-right:1px solid rgba(15,23,42,.08);">
         <div style="font-size:10px;color:var(--text3);letter-spacing:.05em;margin-bottom:2px;">Safe</div>
         <div id="cm_safe" style="font-size:16px;font-weight:600;font-family:var(--mono);color:var(--text);">—</div>
         <div class="cms ref-date" style="font-size:10px;color:var(--text3);margin-top:1px;">—</div>
@@ -430,7 +430,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   <!-- ── Secondary metrics row ── -->
   <div class="cash-grid">
     <div class="cm a" id="cm_inv_wrap"><div class="cml">Invoices Outstanding</div><div class="cmv a" id="cm_invoices" style="color:var(--amber)">—</div><div class="cms">From Invoice Tracker · live</div></div>
-    <div class="cm" id="cm_runway_wrap" style="border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.06)">
+    <div class="cm" id="cm_runway_wrap" style="border-color:rgba(220,38,38,.4);background:rgba(220,38,38,.06)">
       <div class="cml" style="display:flex;align-items:center;justify-content:space-between;">
         <span>Runway</span>
         <select class="ts" id="rwyTog" onchange="updateRunwayCard()" style="font-size:9px;padding:2px 18px 2px 6px;height:auto;">
@@ -460,7 +460,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     </div>
     <div class="cw tall"><canvas id="cInOut"></canvas></div>
   </div>
-  <div class="card mb" style="border-color:rgba(15,184,184,.28);">
+  <div class="card mb" style="border-color:rgba(13,148,136,.28);">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
       <div style="font-size:13px;font-weight:700;color:var(--text);">📐 Cash Flow Forecast — Scenario Builder</div>
 
@@ -523,7 +523,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
       <div class="scr">
           <div class="sc r"><div class="slb">Goes negative</div><div class="sv r" id="scen_neg">—</div></div>
           <div class="sc"><div class="slb">Dec balance</div><div class="sv w" id="scen_dec">—</div></div>
-        <button onclick="saveScenDefault()" style="font-size:10px;padding:5px 10px;background:rgba(15,184,184,0.12);border:1px solid rgba(15,184,184,0.3);border-radius:6px;color:var(--teal);cursor:pointer;font-family:var(--font);" title="Save current settings as default">
+        <button onclick="saveScenDefault()" style="font-size:10px;padding:5px 10px;background:rgba(13,148,136,0.12);border:1px solid rgba(13,148,136,0.3);border-radius:6px;color:var(--teal);cursor:pointer;font-family:var(--font);" title="Save current settings as default">
           📌 Set as default
         </button>
         <div style="font-size:9px;color:var(--text3);text-align:center;" id="scen_default_note"></div>
@@ -540,7 +540,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   </div>
   <!-- Scenario detail table -->
   <!-- Scenario Builder -->
-  <div class="card mb" style="border-color:rgba(15,184,184,.28);">
+  <div class="card mb" style="border-color:rgba(13,148,136,.28);">
     <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:16px;">📋 Scenario Projection — Monthly Detail</div>
     <div style="overflow-x:auto;">
       <table class="vt" id="scen_table" style="min-width:900px;">
@@ -898,10 +898,10 @@ function applyDisguise(rows, custCol, projCol){
 }
 // ═══════════════════════════════════════════════════════════════════
 
-Chart.defaults.font.family="'DM Sans',sans-serif";Chart.defaults.font.size=11;Chart.defaults.color='#64748b';
-const teal='#0fb8b8',tA='rgba(15,184,184,0.65)',coral='#ff6b6b',cA='rgba(255,107,107,0.65)',
-      cDim='rgba(255,107,107,0.18)',green='#2ECC8F',cyan='rgba(103,232,249,0.7)',
-      amber='#f5a623',aDim='rgba(245,166,35,0.22)',tDim='rgba(15,184,184,0.18)';
+Chart.defaults.font.family="'DM Sans',sans-serif";Chart.defaults.font.size=11;Chart.defaults.color='#475569';
+const teal='#0d9488',tA='rgba(13,148,136,0.70)',coral='#dc2626',cA='rgba(220,38,38,0.65)',
+      cDim='rgba(220,38,38,0.16)',green='#65a30d',cyan='rgba(14,116,144,0.75)',
+      amber='#ea580c',aDim='rgba(234,88,12,0.20)',tDim='rgba(13,148,136,0.18)';
 
 const L26=["Jan '26","Feb '26","Mar '26","Apr '26","May '26","Jun '26","Jul '26","Aug '26","Sep '26","Oct '26","Nov '26","Dec '26"];
 const L26H=L26.slice(0,6);
@@ -911,10 +911,10 @@ let charts={};
 const destroyChart=id=>{if(charts[id]){charts[id].destroy();delete charts[id];}};
 const bO=(st=false)=>({
   responsive:true,maintainAspectRatio:false,
-  plugins:{legend:{position:'top',labels:{boxWidth:10,padding:14,color:'#94a3b8',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
+  plugins:{legend:{position:'top',labels:{boxWidth:10,padding:14,color:'#475569',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
     tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fN(c.parsed.y)}}},
-  scales:{x:{stacked:st,grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
-    y:{stacked:st,grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>fN(v),color:'#64748b'}}}
+  scales:{x:{stacked:st,grid:{color:'rgba(15,23,42,0.07)'},ticks:{color:'#64748b'}},
+    y:{stacked:st,grid:{color:'rgba(15,23,42,0.08)'},ticks:{callback:v=>fN(v),color:'#64748b'}}}
 });
 
 async function fetchCSV(url){const r=await fetch(url);if(!r.ok)throw new Error('fetch failed: '+url+' status '+r.status);return parseCSV(await r.text());}
@@ -1071,22 +1071,22 @@ function processStaging(rows){
   const fd=buildFD(true,s26);
   destroyChart('c2026f');
   // Visually distinguish actual months (solid) vs forecast (striped/lighter)
-  const fcstBgSales = fd.map(r=>r.done?tA:'rgba(15,184,184,0.25)');
-  const fcstBgExp   = fd.map(r=>r.done?cA:'rgba(255,107,107,0.22)');
-  const fcstBgGrant = fd.map(r=>r.done?cyan:'rgba(103,232,249,0.3)');
+  const fcstBgSales = fd.map(r=>r.done?tA:'rgba(13,148,136,0.25)');
+  const fcstBgExp   = fd.map(r=>r.done?cA:'rgba(220,38,38,0.22)');
+  const fcstBgGrant = fd.map(r=>r.done?cyan:'rgba(14,116,144,0.3)');
   charts['c2026f']=new Chart(document.getElementById('c2026f'),{type:'bar',
     data:{labels:L26,datasets:[
       {label:'Sales (A/F)',data:fd.map(r=>r.s||null),backgroundColor:fcstBgSales,stack:'r',order:2,borderRadius:2,
-       borderColor:fd.map(r=>r.done?teal:'rgba(15,184,184,0.5)'),borderWidth:fd.map(r=>r.done?0:1)},
+       borderColor:fd.map(r=>r.done?teal:'rgba(13,148,136,0.5)'),borderWidth:fd.map(r=>r.done?0:1)},
       {label:'Grants (A/F)',data:fd.map(r=>r.g||null),backgroundColor:fcstBgGrant,stack:'r',order:2,borderRadius:2},
-      {label:'Pipeline',data:fd.map(r=>r.pl||null),backgroundColor:'rgba(245,166,35,0.55)',borderColor:'rgba(245,166,35,0.8)',borderWidth:1,stack:'r',order:2,borderRadius:2},
+      {label:'Pipeline',data:fd.map(r=>r.pl||null),backgroundColor:'rgba(234,88,12,0.55)',borderColor:'rgba(234,88,12,0.8)',borderWidth:1,stack:'r',order:2,borderRadius:2},
       {label:'Expenses (A/F)',data:fd.map(r=>r.e||null),backgroundColor:fcstBgExp,stack:'r',order:2,borderRadius:2,
-       borderColor:fd.map(r=>r.done?coral:'rgba(255,107,107,0.45)'),borderWidth:fd.map(r=>r.done?0:1)},
+       borderColor:fd.map(r=>r.done?coral:'rgba(220,38,38,0.45)'),borderWidth:fd.map(r=>r.done?0:1)},
       {label:'Op Profit',data:fd.map(r=>r.pr),type:'line',
        borderColor:green,borderWidth:2,
        pointRadius:3,
-       pointBackgroundColor:fd.map(r=>r.pr<0?coral:(r.done?green:'rgba(46,204,143,0.4)')),
-       pointBorderColor:fd.map(r=>r.pr<0?coral:(r.done?green:'rgba(46,204,143,0.4)')),
+       pointBackgroundColor:fd.map(r=>r.pr<0?coral:(r.done?green:'rgba(101,163,13,0.4)')),
+       pointBorderColor:fd.map(r=>r.pr<0?coral:(r.done?green:'rgba(101,163,13,0.4)')),
        fill:false,tension:0.3,order:1,
        segment:{
          borderColor:ctx=>fd[ctx.p1DataIndex]?.pr<0?coral:green,
@@ -1126,7 +1126,7 @@ function buildSalesChart(){
       {label:'Sales (A)',data:s26.map(r=>r.done?(r.sA||null):null),backgroundColor:tA,borderRadius:3,order:2},
       {label:fcstLabel,data:fcstData,type:'line',borderColor:amber,borderWidth:2,borderDash:[5,4],
        pointRadius:s26.map((_,i)=>i<doneRows.length?5:3),
-       pointBackgroundColor:s26.map((_,i)=>i<doneRows.length?amber:'rgba(245,166,35,0.3)'),
+       pointBackgroundColor:s26.map((_,i)=>i<doneRows.length?amber:'rgba(234,88,12,0.3)'),
        fill:false,tension:0.3,order:1}
     ]},options:{...bO(),plugins:{...bO().plugins,
       tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y)}}}}});
@@ -1187,13 +1187,13 @@ function updateF(){
   if(charts['c2026f']){
     const c=charts['c2026f'];
     c.data.datasets[0].data=d.map(r=>r.s||null);
-    c.data.datasets[0].backgroundColor=d.map(r=>r.done?tA:'rgba(15,184,184,0.25)');
+    c.data.datasets[0].backgroundColor=d.map(r=>r.done?tA:'rgba(13,148,136,0.25)');
     c.data.datasets[3].data=d.map(r=>r.e||null);
-    c.data.datasets[3].backgroundColor=d.map(r=>r.done?cA:'rgba(255,107,107,0.22)');
+    c.data.datasets[3].backgroundColor=d.map(r=>r.done?cA:'rgba(220,38,38,0.22)');
     c.data.datasets[2].data=d.map(r=>r.pl||null);
     c.data.datasets[4].data=d.map(r=>r.pr);
-    c.data.datasets[4].pointBackgroundColor=d.map(r=>r.pr<0?coral:(r.done?green:'rgba(46,204,143,0.4)'));
-    c.data.datasets[4].pointBorderColor=d.map(r=>r.pr<0?coral:(r.done?green:'rgba(46,204,143,0.4)'));
+    c.data.datasets[4].pointBackgroundColor=d.map(r=>r.pr<0?coral:(r.done?green:'rgba(101,163,13,0.4)'));
+    c.data.datasets[4].pointBorderColor=d.map(r=>r.pr<0?coral:(r.done?green:'rgba(101,163,13,0.4)'));
     c.update();
   }
 }
@@ -1302,12 +1302,12 @@ function buildQ1(s26,s25){
        segment:{borderColor:ctx=>q1[ctx.p1DataIndex]?.pA<0?coral:green}}
     ]},
     options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{position:'top',labels:{boxWidth:10,padding:14,color:'#94a3b8',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
+      plugins:{legend:{position:'top',labels:{boxWidth:10,padding:14,color:'#475569',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
         tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}},
       scales:{
-        x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+        x:{grid:{color:'rgba(15,23,42,0.07)'},ticks:{color:'#64748b'}},
         y:{grid:{
-            color:ctx=>ctx.tick.value===0?'rgba(255,255,255,0.2)':'rgba(255,255,255,0.04)',
+            color:ctx=>ctx.tick.value===0?'rgba(15,23,42,0.35)':'rgba(15,23,42,0.08)',
             lineWidth:ctx=>ctx.tick.value===0?1.5:1
           },ticks:{callback:v=>fN(v),color:'#64748b'}}
       }
@@ -1316,8 +1316,8 @@ function buildQ1(s26,s25){
   // Revenue by type donut
   destroyChart('q1bytype');
   charts['q1bytype']=new Chart(document.getElementById('q1bytype'),{type:'doughnut',
-    data:{labels:['Sales','Grants'],datasets:[{data:[q1sales,q1grants],backgroundColor:[teal,'rgba(103,232,249,0.8)'],borderWidth:3,borderColor:'#161b27',hoverOffset:6}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,color:'#94a3b8',font:{size:11},usePointStyle:true}},tooltip:{callbacks:{label:c=>' '+c.label+': '+fC(c.parsed)}}}}});
+    data:{labels:['Sales','Grants'],datasets:[{data:[q1sales,q1grants],backgroundColor:[teal,'rgba(14,116,144,0.8)'],borderWidth:3,borderColor:'#ffffff',hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,color:'#475569',font:{size:11},usePointStyle:true}},tooltip:{callbacks:{label:c=>' '+c.label+': '+fC(c.parsed)}}}}});
 
   // Pacing chart — Q1 vs Full Year
   const totRF26=(window._s26||[]).reduce((s,r)=>s+r.rF,0);
@@ -1415,12 +1415,12 @@ function buildQ2(s26arg,s25arg){
        segment:{borderColor:ctx=>chartMonths[ctx.p1DataIndex]?.pA<0?coral:green}}
     ]},
     options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{position:'top',labels:{boxWidth:10,padding:14,color:'#94a3b8',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
+      plugins:{legend:{position:'top',labels:{boxWidth:10,padding:14,color:'#475569',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
         tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}},
       scales:{
-        x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
+        x:{grid:{color:'rgba(15,23,42,0.07)'},ticks:{color:'#64748b'}},
         y:{grid:{
-            color:ctx=>ctx.tick.value===0?'rgba(255,255,255,0.2)':'rgba(255,255,255,0.04)',
+            color:ctx=>ctx.tick.value===0?'rgba(15,23,42,0.35)':'rgba(15,23,42,0.08)',
             lineWidth:ctx=>ctx.tick.value===0?1.5:1
           },ticks:{callback:v=>fN(v),color:'#64748b'}}
       }
@@ -1431,8 +1431,8 @@ function buildQ2(s26arg,s25arg){
   const q2btEl=document.getElementById('q2bytype');
   if(q2btEl){
     charts['q2bytype']=new Chart(q2btEl,{type:'doughnut',
-      data:{labels:['Sales','Grants'],datasets:[{data:[q2sales,q2grants],backgroundColor:[teal,'rgba(103,232,249,0.8)'],borderWidth:3,borderColor:'#161b27',hoverOffset:6}]},
-      options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,color:'#94a3b8',font:{size:11},usePointStyle:true}},tooltip:{callbacks:{label:c=>' '+c.label+': '+fC(c.parsed)}}}}});
+      data:{labels:['Sales','Grants'],datasets:[{data:[q2sales,q2grants],backgroundColor:[teal,'rgba(14,116,144,0.8)'],borderWidth:3,borderColor:'#ffffff',hoverOffset:6}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,color:'#475569',font:{size:11},usePointStyle:true}},tooltip:{callbacks:{label:c=>' '+c.label+': '+fC(c.parsed)}}}}});
   }
 
   // Pacing chart — Q2 vs Full Year
@@ -1561,11 +1561,11 @@ function processCash(rows){
        segment:{borderColor:ctx=>balAData[ctx.p1DataIndex]<0?coral:green}}
     ]},
     options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{position:'top',labels:{boxWidth:10,padding:12,color:'#94a3b8',font:{size:11},usePointStyle:true}},
+      plugins:{legend:{position:'top',labels:{boxWidth:10,padding:12,color:'#475569',font:{size:11},usePointStyle:true}},
         tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}},
       scales:{
-        x:{stacked:true,grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
-        y:{stacked:true,grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>fN(v),color:'#64748b'},
+        x:{stacked:true,grid:{color:'rgba(15,23,42,0.07)'},ticks:{color:'#64748b'}},
+        y:{stacked:true,grid:{color:'rgba(15,23,42,0.08)'},ticks:{callback:v=>fN(v),color:'#64748b'},
            title:{display:true,text:'Cash Flow ($)',color:'#64748b',font:{size:10}}},
         y2:{position:'right',grid:{drawOnChartArea:false},
             ticks:{callback:v=>fN(v),color:'#2ECC8F'},
@@ -1590,7 +1590,7 @@ function processCash(rows){
     const scW=document.getElementById('sc_rwy_wrap');
     if(scV){scV.textContent=curVal?curVal.toFixed(1)+' mo':'—';scV.style.color=curVal<0?'var(--coral)':curVal<2?'var(--amber)':'var(--teal)';}
     if(scL)scL.textContent=noLoan?'No Loan Repayment':'Incl Loan Repayment';
-    if(scW){scW.style.borderColor=curVal<0?'rgba(255,107,107,.5)':curVal<2?'rgba(245,166,35,.5)':'rgba(15,184,184,.5)';scW.style.background=curVal<0?'var(--cDim)':curVal<2?'var(--aDim)':'var(--tDim)';}
+    if(scW){scW.style.borderColor=curVal<0?'rgba(220,38,38,.5)':curVal<2?'rgba(234,88,12,.5)':'rgba(13,148,136,.5)';scW.style.background=curVal<0?'var(--cDim)':curVal<2?'var(--aDim)':'var(--tDim)';}
     destroyChart('rwy');
     charts['rwy']=new Chart(document.getElementById('rwy'),{type:'bar',
       data:{labels:L26.slice(0,cash.length),datasets:[{
@@ -1602,8 +1602,8 @@ function processCash(rows){
       }]},
       options:{...bO(),
         plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Runway: '+c.parsed.y.toFixed(1)+' months'}}},
-        scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
-          y:{grid:{color:ctx=>ctx.tick.value===0?'rgba(255,255,255,0.3)':'rgba(255,255,255,0.04)',lineWidth:ctx=>ctx.tick.value===0?1.5:1},
+        scales:{x:{grid:{color:'rgba(15,23,42,0.07)'},ticks:{color:'#64748b'}},
+          y:{grid:{color:ctx=>ctx.tick.value===0?'rgba(15,23,42,0.4)':'rgba(15,23,42,0.08)',lineWidth:ctx=>ctx.tick.value===0?1.5:1},
              ticks:{callback:v=>v.toFixed(1)+'m',color:'#64748b'}}}
       }
     });
@@ -1764,13 +1764,13 @@ function buildScenChart(){
        backgroundColor:teal,borderColor:teal,borderWidth:0,
        borderRadius:2,order:2,yAxisID:'y',stack:'s'},
     {label:'Cash In (F)',data:scenRevIn.map((v,i)=>i>=actualCount?v:null),
-       backgroundColor:'rgba(15,184,184,0.3)',borderColor:'rgba(15,184,184,0.5)',borderWidth:1,
+       backgroundColor:'rgba(13,148,136,0.3)',borderColor:'rgba(13,148,136,0.5)',borderWidth:1,
        borderRadius:2,order:2,yAxisID:'y',stack:'s'},
     {label:'Cash In (F) — cur mo',data:currFcstIn,
-       backgroundColor:'rgba(15,184,184,0.15)',borderColor:'rgba(15,184,184,0.3)',borderWidth:1,
+       backgroundColor:'rgba(13,148,136,0.15)',borderColor:'rgba(13,148,136,0.3)',borderWidth:1,
        borderRadius:2,order:3,yAxisID:'y',stack:'sf'},
     {label:'Cash Out (F) — cur mo',data:currFcstOut,
-       backgroundColor:'rgba(255,107,107,0.15)',borderColor:'rgba(255,107,107,0.3)',borderWidth:1,
+       backgroundColor:'rgba(220,38,38,0.15)',borderColor:'rgba(220,38,38,0.3)',borderWidth:1,
        borderRadius:2,order:3,yAxisID:'y',stack:'sf'},
       // Stacked bars — High pipeline (blue) and Medium pipeline (amber)
       {label:'Pipeline — High',data:scenHighIn,
@@ -1783,7 +1783,7 @@ function buildScenChart(){
        borderRadius:2,order:2,yAxisID:'y',stack:'s'},
       // Stacked bars — cash out (negative, stacked below zero)
       {label:'Cash Out (A)',data:scenCashOut,
-       backgroundColor:cash.map((_,i)=>i<actualCount?cA:'rgba(255,107,107,0.28)'),
+       backgroundColor:cash.map((_,i)=>i<actualCount?cA:'rgba(220,38,38,0.28)'),
        borderRadius:2,order:2,yAxisID:'y',stack:'s'},
       // Balance line — actual segment
       {label:'Balance (Actual)',data:actualScen,type:'line',
@@ -1794,32 +1794,32 @@ function buildScenChart(){
        segment:{borderColor:ctx=>actualScen[ctx.p1DataIndex]<0?coral:green}},
       // Balance line — forecast segment
       {label:'Balance (Forecast — current mo)',data:currFcstBal,
-       type:'scatter',pointRadius:6,pointBackgroundColor:'rgba(15,184,184,0.3)',
-       pointBorderColor:'rgba(15,184,184,0.5)',pointBorderWidth:1,
+       type:'scatter',pointRadius:6,pointBackgroundColor:'rgba(13,148,136,0.3)',
+       pointBorderColor:'rgba(13,148,136,0.5)',pointBorderWidth:1,
        showLine:false,order:0,yAxisID:'y2'},
     {label:'Balance — Forecast (current mo)',data:fcstOverlayBal,type:'line',
-     borderColor:'rgba(15,184,184,0.35)',borderWidth:1,borderDash:[4,4],
-     pointRadius:4,pointBackgroundColor:'rgba(15,184,184,0.35)',
+     borderColor:'rgba(13,148,136,0.35)',borderWidth:1,borderDash:[4,4],
+     pointRadius:4,pointBackgroundColor:'rgba(13,148,136,0.35)',
      fill:false,tension:0.3,order:0,yAxisID:'y2'},
     {label:'Balance (Scenario)',data:forecastScen,type:'line',
-       borderColor:'rgba(46,204,143,0.7)',borderWidth:2,borderDash:[6,4],
+       borderColor:'rgba(101,163,13,0.7)',borderWidth:2,borderDash:[6,4],
        pointRadius:ctx=>ctx.dataIndex>=actualCount?3:0,
-       pointBackgroundColor:forecastScen.map(v=>v!=null?(v<0?coral:'rgba(46,204,143,0.7)'):'transparent'),
+       pointBackgroundColor:forecastScen.map(v=>v!=null?(v<0?coral:'rgba(101,163,13,0.7)'):'transparent'),
        fill:false,tension:0.3,order:1,yAxisID:'y2',
-       segment:{borderColor:ctx=>forecastScen[ctx.p1DataIndex]<0?coral:'rgba(46,204,143,0.7)'}}
+       segment:{borderColor:ctx=>forecastScen[ctx.p1DataIndex]<0?coral:'rgba(101,163,13,0.7)'}}
     ]},
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{
-        legend:{display:true,position:'top',labels:{boxWidth:10,padding:10,color:'#94a3b8',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
+        legend:{display:true,position:'top',labels:{boxWidth:10,padding:10,color:'#475569',font:{size:11},usePointStyle:true,pointStyleWidth:8}},
         tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)+(c.parsed.y<0&&c.dataset.label.includes('Balance')?' ⚠':'')}}
       },
       scales:{
-        x:{stacked:true,grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
-        y:{stacked:true,grid:{color:'rgba(255,255,255,0.04)'},
+        x:{stacked:true,grid:{color:'rgba(15,23,42,0.07)'},ticks:{color:'#64748b'}},
+        y:{stacked:true,grid:{color:'rgba(15,23,42,0.08)'},
            ticks:{callback:v=>fN(v),color:'#64748b'},
            title:{display:true,text:'Cash Flow ($)',color:'#64748b',font:{size:10}}},
         y2:{position:'right',grid:{drawOnChartArea:false,
-              color:ctx=>ctx.tick.value===0?'rgba(46,204,143,0.3)':'transparent',
+              color:ctx=>ctx.tick.value===0?'rgba(101,163,13,0.3)':'transparent',
               lineWidth:ctx=>ctx.tick.value===0?1:0},
             ticks:{callback:v=>fN(v),color:green},
             title:{display:true,text:'Balance ($)',color:green,font:{size:10}}}
@@ -1914,14 +1914,14 @@ function buildDSO(){
       {label:'DSO (days)',data:dsoVals,borderColor:amber,borderWidth:2.5,pointRadius:5,
        pointBackgroundColor:dsoVals.map(v=>v>60?coral:v>30?amber:green),
        pointBorderColor:dsoVals.map(v=>v>60?coral:v>30?amber:green),
-       fill:true,backgroundColor:'rgba(245,166,35,0.06)',tension:0.3},
-      {label:'30-day target',data:months.map(()=>30),borderColor:'rgba(46,204,143,0.5)',
+       fill:true,backgroundColor:'rgba(234,88,12,0.06)',tension:0.3},
+      {label:'30-day target',data:months.map(()=>30),borderColor:'rgba(101,163,13,0.5)',
        borderWidth:1.5,borderDash:[5,4],pointRadius:0,fill:false}
     ]},
     options:{...bO(),plugins:{...bO().plugins,
       tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.parsed.y+(c.dataset.label==='DSO (days)'?' days':'')}}}
-    ,scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b',maxRotation:45}},
-      y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>v+'d',color:'#64748b'}}}}});
+    ,scales:{x:{grid:{color:'rgba(15,23,42,0.07)'},ticks:{color:'#64748b',maxRotation:45}},
+      y:{grid:{color:'rgba(15,23,42,0.08)'},ticks:{callback:v=>v+'d',color:'#64748b'}}}}});
 
   // Invoiced vs Collected
   const s26=window._s26||[];
@@ -1932,7 +1932,7 @@ function buildDSO(){
   charts['inv_vs_col']=new Chart(document.getElementById('inv_vs_col'),{type:'bar',
     data:{labels:L26short,datasets:[
       {label:'Revenue Invoiced (A)',data:inv2026.map(v=>v||null),backgroundColor:tA,borderRadius:3,order:2},
-      {label:'Cash Collected (A)',data:col2026.map(v=>v||null),backgroundColor:'rgba(46,204,143,0.6)',borderRadius:3,order:2}
+      {label:'Cash Collected (A)',data:col2026.map(v=>v||null),backgroundColor:'rgba(101,163,13,0.6)',borderRadius:3,order:2}
     ]},options:{...bO(),plugins:{...bO().plugins,tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}}}});
 
   // Collections data
@@ -1990,8 +1990,8 @@ function buildDSO(){
     }]},
     options:{...bO(),plugins:{legend:{display:false},
       tooltip:{callbacks:{label:c=>' Gap: '+fC(c.parsed.y)+(c.parsed.y>0?' (more invoiced than collected)':' (more collected than invoiced)')}}},
-      scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
-        y:{grid:{color:c=>c.tick.value===0?'rgba(255,255,255,0.15)':'rgba(255,255,255,0.04)',lineWidth:c=>c.tick.value===0?1:0.5},ticks:{callback:v=>fN(v),color:'#64748b'}}}}});
+      scales:{x:{grid:{color:'rgba(15,23,42,0.07)'},ticks:{color:'#64748b'}},
+        y:{grid:{color:c=>c.tick.value===0?'rgba(15,23,42,0.25)':'rgba(15,23,42,0.08)',lineWidth:c=>c.tick.value===0?1:0.5},ticks:{callback:v=>fN(v),color:'#64748b'}}}}});
 
   // Outstanding table now built by processInvoices() from live sheet
 }
@@ -2142,8 +2142,8 @@ function updateRunwayCard(){
   if(wrap){
     const danger = val !== Infinity && val < 2;
     const warn   = val !== Infinity && val >= 2 && val < 4;
-    wrap.style.borderColor = danger ? 'rgba(255,107,107,.4)' : warn ? 'rgba(245,166,35,.4)' : 'rgba(15,184,184,.4)';
-    wrap.style.background  = danger ? 'rgba(255,107,107,.06)' : warn ? 'rgba(245,166,35,.06)' : 'rgba(15,184,184,.06)';
+    wrap.style.borderColor = danger ? 'rgba(220,38,38,.4)' : warn ? 'rgba(234,88,12,.4)' : 'rgba(13,148,136,.4)';
+    wrap.style.background  = danger ? 'rgba(220,38,38,.06)' : warn ? 'rgba(234,88,12,.06)' : 'rgba(13,148,136,.06)';
   }
 }
 
@@ -2229,7 +2229,7 @@ let notInvoicedTotal = 0;
         const tr=document.createElement('tr');
         tr.innerHTML='<td class="rn">'+(i+1)+'.</td><td>'+cust+'</td><td style="color:var(--text2)">'+(proj||'—')+'</td><td>'+fC(amt)+'</td>'
           +'<td><div style="display:flex;align-items:center;gap:8px;">'
-          +'<div style="height:6px;width:'+Math.max(2,pct*1.8)+'px;background:rgba(245,166,35,0.6);border-radius:3px"></div>'
+          +'<div style="height:6px;width:'+Math.max(2,pct*1.8)+'px;background:rgba(234,88,12,0.6);border-radius:3px"></div>'
           +'<span style="font-family:var(--mono);font-size:11px">'+pct+'%</span></div></td>';
         niTbody.appendChild(tr);
       });
@@ -2304,7 +2304,7 @@ let notInvoicedTotal = 0;
         '<td style="color:var(--text2)">'+(project||'—')+'</td>'+
         '<td>'+fC(amount)+'</td>'+
         '<td><div style="display:flex;align-items:center;gap:8px;">'+
-          '<div style="height:6px;width:'+barW+'px;background:rgba(15,184,184,0.6);border-radius:3px;min-width:2px"></div>'+
+          '<div style="height:6px;width:'+barW+'px;background:rgba(13,148,136,0.6);border-radius:3px;min-width:2px"></div>'+
           '<span style="font-family:var(--mono);font-size:11px">'+pct+'%</span>'+
         '</div></td>';
       tbody.appendChild(tr);
@@ -2354,9 +2354,9 @@ let notInvoicedTotal = 0;
     if(dEl){
       charts['donut']=new Chart(dEl,{type:'doughnut',
         data:{labels:['Low','Medium','High'],datasets:[{data:[_pL2,_pM2,_pH2],
-          backgroundColor:[teal,amber,coral],borderWidth:3,borderColor:'#161b27',hoverOffset:6}]},
+          backgroundColor:[teal,amber,coral],borderWidth:3,borderColor:'#ffffff',hoverOffset:6}]},
         options:{responsive:true,maintainAspectRatio:true,cutout:'58%',
-          plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:14,color:'#94a3b8',font:{size:11},usePointStyle:true}},
+          plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:14,color:'#475569',font:{size:11},usePointStyle:true}},
             tooltip:{callbacks:{label:c=>' '+c.label+': $'+c.parsed.toLocaleString()}}}}});
     }
 
@@ -2586,12 +2586,12 @@ function buildColChart(){
     data:{labels:colL26_c,datasets},
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{
-        legend:{position:'top',labels:{boxWidth:10,padding:12,color:'#94a3b8',font:{size:11},usePointStyle:true}},
+        legend:{position:'top',labels:{boxWidth:10,padding:12,color:'#475569',font:{size:11},usePointStyle:true}},
         tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fC(c.parsed.y)}}
       },
       scales:{
-        x:{stacked:true,grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b'}},
-        y:{stacked:true,grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>fN(v),color:'#64748b'}}
+        x:{stacked:true,grid:{color:'rgba(15,23,42,0.07)'},ticks:{color:'#64748b'}},
+        y:{stacked:true,grid:{color:'rgba(15,23,42,0.08)'},ticks:{callback:v=>fN(v),color:'#64748b'}}
       }
     }});
 }
